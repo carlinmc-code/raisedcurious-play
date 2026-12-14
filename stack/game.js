@@ -1,4 +1,4 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=37e5595f5180';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=b382b1fa3ea6';
 /* Drop chunky things, build a pile, then knock it over. Simple box physics:
    gravity, ground rest, a support test against whatever is below, and a
    wrecking ball for the part every toddler actually wants. */
