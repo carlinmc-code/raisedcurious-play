@@ -1,4 +1,4 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=f5c616d3e0ff';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=b382b1fa3ea6';
 /* Peekaboo House, as a matching game.
    Every animal is hiding behind two doors. Open one, open another, and if
    they match both stay open for good. If they do not, the doors swing shut
