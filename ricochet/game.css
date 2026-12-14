@@ -1,0 +1,9 @@
+/* Scoped to this game; the arcade's shared shell and other games are unchanged. */
+.rover-tools{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:21;display:flex;gap:10px;max-width:calc(100vw - 24px)}
+.rover-tools[hidden]{display:none}
+.rover-tools button{min-width:108px;min-height:48px;padding:6px 14px;background:var(--cream);color:var(--forest);border:2px solid var(--rule);border-radius:16px;font:700 15px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:8px}
+.rover-tools button span{font-size:25px;line-height:1}.rover-tools button[aria-pressed=true]{border-color:var(--gold);background:#FDF3DC}
+.rover-tools button:focus-visible,.toy-go:focus-visible,.toy-tray button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.toy-name{font-size:19px}.toy-go{min-width:175px}.toy-name{max-width:220px}
+@media(max-width:420px){.toy-name{font-size:18px;padding:8px 12px;max-width:175px}.rover-tools{top:90px}}
+@media(max-height:560px){.rover-tools{left:8px;top:85px;transform:none;flex-direction:column;gap:6px}.rover-tools button{min-width:75px;padding:4px 6px;font-size:12px}.toy-go{left:auto;right:8px;transform:none;min-width:90px;padding:10px}.toy-go:active{transform:translateY(3px)}.toy-go .lbl{font-size:11px}.toy-tray{padding-top:5px}.toy-tray button{width:58px;height:58px}}

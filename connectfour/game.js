@@ -1,5 +1,5 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=b382b1fa3ea6';
-import { createTable, joinSheet, codeFromUrl, online } from '../assets/table.js?v=b382b1fa3ea6';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=7912eea2a343';
+import { createTable, joinSheet, codeFromUrl, online } from '../assets/table.js?v=7912eea2a343';
 import { COLS, ROWS, empty, at, drop, winLine, isFull, other, canDrop, robotColumn } from './rules.js?v=1';
 
 /* Four in a Row.

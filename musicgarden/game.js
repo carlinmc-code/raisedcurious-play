@@ -1,4 +1,4 @@
-import {boot,Sound,settings} from '../assets/toy.js?v=b382b1fa3ea6';
+import {boot,Sound,settings} from '../assets/toy.js?v=7912eea2a343';
 import {round,emoji,cloud,burst,particles} from '../assets/new-toys.js?v=1';
 import {createGarden,plant,tickGarden,STEPS,ROWS} from './model.js?v=1';
 let garden=createGarden(),tool=0,W=0,H=0,cell=40,ox=0,oy=0,clock=0,fx=[],touches=new Map();
