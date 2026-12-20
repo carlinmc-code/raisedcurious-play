@@ -1,3 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs';
-const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
-writeFileSync(new URL('./worker.mjs',import.meta.url),'const HTML = '+JSON.stringify(html)+";\nexport default {async fetch(request) {const url=new URL(request.url);if(url.pathname===\"/health\") return Response.json({ok:true,app:\"Letter Adventure\",version:\"1.0.0\"});if(url.pathname!==\"/\"&&url.pathname!==\"/index.html\")return new Response(\"Not found\",{status:404});return new Response(HTML,{headers:{\"content-type\":\"text/html; charset=utf-8\",\"cache-control\":\"public, max-age=300\",\"X-Content-Type-Options\":\"nosniff\",\"Referrer-Policy\":\"no-referrer\",\"Content-Security-Policy\":\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://raisedcurious.com https://play.raisedcurious.com\"}})}};\n");
+const read=n=>readFileSync(new URL(n,import.meta.url),'utf8');
+const assets=read('./assets.js').replace(/^const ASSET_URLS=.*;\n/,'');
+const html=read('./shell.html')+'<script>\n'+assets+read('./curriculum.js')+'\n'+read('./game.js')+'\n</script></body></html>\n';
+writeFileSync(new URL('./index.html',import.meta.url),html);
+writeFileSync(new URL('./worker.mjs',import.meta.url),'const HTML = '+JSON.stringify(html)+';\nconst MEDIA_URLS='+read('./media.json').trim()+';\n'+read('./worker-template.mjs'));
