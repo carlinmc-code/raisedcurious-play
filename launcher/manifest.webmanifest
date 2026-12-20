@@ -1,0 +1,1 @@
+{"id":"/","name":"Curious Club","short_name":"Curious Club","description":"A little launchpad for big adventures.","start_url":"/","scope":"/","display":"standalone","display_override":["standalone"],"orientation":"any","background_color":"#f8f3e5","theme_color":"#164d4b","icons":[{"src":"/icon.png","sizes":"512x512","type":"image/png","purpose":"any"}]}

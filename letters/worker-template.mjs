@@ -40,7 +40,7 @@ export default {
   if(env.MEDIA&&!warmPromise){warmPromise=warm(env).catch(()=>{warmPromise=null});ctx.waitUntil(warmPromise)}
   return new Response(request.method==='HEAD'?null:HTML,{headers:{
   'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=60','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
-  'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://raisedcurious.com https://play.raisedcurious.com",
+  'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://raisedcurious.com https://play.raisedcurious.com https://launch.raisedcurious.com",
   'Permissions-Policy':'camera=(), microphone=(), geolocation=()'}})
  }
 }

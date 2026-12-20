@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {playGames,validateExternal,merge} from './catalog.mjs';
+const read=n=>readFileSync(new URL(n,import.meta.url),'utf8');
+const rows=JSON.parse(read('play-rows.json')),external=validateExternal(JSON.parse(read('catalog.external.json'))),play=playGames(rows),all=merge(external,play);
+if(play.length<10||!external?.length)throw Error('invalid fallback catalog');
+const html=read('shell.html').replace('__FALLBACK_JSON__',JSON.stringify(all).replace(/</g,'\\u003c'));
+const parser=read('catalog.mjs').replace(/^export /gm,'');
+const parts=[parser,'const FALLBACK_PLAY='+JSON.stringify(play)+';', 'const FALLBACK_EXTERNAL='+JSON.stringify(external)+';', 'const FALLBACK_ALL='+JSON.stringify(all)+';', 'const HTML='+JSON.stringify(html)+';', 'const MANIFEST='+JSON.stringify(read('manifest.webmanifest'))+';', 'const SW='+JSON.stringify(read('sw.js'))+';',read('worker-template.mjs')];
+writeFileSync(new URL('worker.mjs',import.meta.url),parts.join('\n'));
+console.log('Catalog:',play.length,'Play games;',external.length,'external games;',all.length,'total.');

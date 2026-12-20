@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "id": "letters",
+      "title": "Letter Adventure",
+      "icon": "🔤",
+      "description": "Trace letters, meet the Yeti, and read words.",
+      "url": "https://letters.raisedcurious.com/",
+      "category": "Learn",
+      "featured": true
+    },
+    {
+      "id": "dino",
+      "title": "Dino World",
+      "icon": "🦖",
+      "description": "Discover dinosaurs and build your own.",
+      "url": "https://dino.raisedcurious.com/",
+      "category": "Animals",
+      "featured": true
+    },
+    {
+      "id": "santa",
+      "title": "Santa's Workshop",
+      "icon": "🎅",
+      "description": "Dress Santa, pack presents, and rescue the reindeer.",
+      "url": "https://santa.raisedcurious.com/",
+      "category": "Christmas",
+      "featured": true
+    },
+    {
+      "id": "wiggle",
+      "title": "Wiggle World",
+      "icon": "🪩",
+      "description": "Dance and move to bring the screen to life.",
+      "url": "https://wiggle-world2.raisedcurious.com/",
+      "category": "Move",
+      "featured": true,
+      "camera": true
+    },
+    {
+      "id": "science",
+      "title": "Science Games",
+      "icon": "🧪",
+      "description": "Explore more science games with a grown-up.",
+      "url": "https://raisedcurious.com/games/",
+      "category": "Learn",
+      "grownup": true
+    }
+  ]
+}
