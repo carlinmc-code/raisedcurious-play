@@ -11,6 +11,15 @@
       "featured": true
     },
     {
+      "id": "match",
+      "title": "Memory Meadow",
+      "icon": "🦊",
+      "description": "Match Forest Friends, find missing friends, and remember patterns.",
+      "url": "https://match.raisedcurious.com/",
+      "category": "Learn",
+      "featured": true
+    },
+    {
       "id": "dino",
       "title": "Dino World",
       "icon": "🦖",
