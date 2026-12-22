@@ -1,6 +1,96 @@
 {
-  "version": 1,
+  "version": 2,
   "games": [
+    {
+      "id": "learning",
+      "title": "Learning Meadow",
+      "icon": "🌱",
+      "description": "Daily learning adventures and practice",
+      "url": "https://learning.raisedcurious.com/",
+      "category": "Learn",
+      "featured": true
+    },
+    {
+      "id": "learning-counting",
+      "title": "Critter Counting",
+      "icon": "🐥",
+      "description": "Count animals and compare groups",
+      "url": "https://learning.raisedcurious.com/counting",
+      "category": "Learn",
+      "featured": false
+    },
+    {
+      "id": "learning-sounds",
+      "title": "Sound Safari",
+      "icon": "🦊",
+      "description": "Listen for rhymes and beginning sounds",
+      "url": "https://learning.raisedcurious.com/sounds",
+      "category": "Learn",
+      "featured": false
+    },
+    {
+      "id": "learning-shapes",
+      "title": "Shape Garden",
+      "icon": "🔶",
+      "description": "Recognize and match shapes",
+      "url": "https://learning.raisedcurious.com/shapes",
+      "category": "Learn",
+      "featured": false
+    },
+    {
+      "id": "learning-patterns",
+      "title": "Pattern Train",
+      "icon": "🚂",
+      "description": "Complete repeating patterns",
+      "url": "https://learning.raisedcurious.com/patterns",
+      "category": "Learn",
+      "featured": false
+    },
+    {
+      "id": "learning-feelings",
+      "title": "Feelings Friends",
+      "icon": "😊",
+      "description": "Explore feelings and ways to help",
+      "url": "https://learning.raisedcurious.com/feelings",
+      "category": "Learn",
+      "featured": false
+    },
+    {
+      "id": "learning-talk",
+      "title": "Talk Together",
+      "icon": "💬",
+      "description": "Practice requesting, help, choices and boundaries",
+      "url": "https://learning.raisedcurious.com/talk",
+      "category": "Learn",
+      "featured": false
+    },
+    {
+      "id": "learning-stories",
+      "title": "Story Steps",
+      "icon": "📖",
+      "description": "Listen to stories and recall what happened",
+      "url": "https://learning.raisedcurious.com/stories",
+      "category": "Learn",
+      "featured": false
+    },
+    {
+      "id": "learning-routine",
+      "title": "Ready for School",
+      "icon": "🎒",
+      "description": "Practice routines and asking for help",
+      "url": "https://learning.raisedcurious.com/routine",
+      "category": "Learn",
+      "featured": false
+    },
+    {
+      "id": "learning-board",
+      "title": "Communication Board",
+      "icon": "🗨️",
+      "description": "Share what you want or need with picture cards",
+      "url": "https://learning.raisedcurious.com/board",
+      "category": "Learn",
+      "featured": false
+    },
     {
       "id": "letters",
       "title": "Letter Adventure",
