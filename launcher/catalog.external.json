@@ -29,6 +29,15 @@
       "featured": true
     },
     {
+      "id": "underwater",
+      "title": "Underwater World",
+      "icon": "🐋",
+      "description": "Build an ocean full of whales, dolphins, turtles, crabs and 64 amazing sea creatures.",
+      "url": "https://underwater.raisedcurious.com/",
+      "category": "Animals",
+      "featured": true
+    },
+    {
       "id": "santa",
       "title": "Santa's Workshop",
       "icon": "🎅",
