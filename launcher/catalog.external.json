@@ -154,6 +154,24 @@
       "url": "https://raisedcurious.com/games/",
       "category": "Learn",
       "grownup": true
+    },
+    {
+      "id": "keyboard",
+      "title": "Music Studio",
+      "icon": "🎹",
+      "description": "Play real instrument sounds, explore horns, and make beats with a 12-pad drum kit.",
+      "url": "https://keyboard.raisedcurious.com/",
+      "category": "Create",
+      "featured": true
+    },
+    {
+      "id": "christmas-village",
+      "title": "Christmas Village",
+      "icon": "🚂",
+      "description": "Drive the train, light up snowy villages, and add houses, people and Christmas decorations.",
+      "url": "https://village.raisedcurious.com/",
+      "category": "Christmas",
+      "featured": true
     }
   ]
 }
