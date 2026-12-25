@@ -27,6 +27,8 @@ const ctx = Kit.ctx;
 
 let gx = 0, gy = 0, sensorOK = false;
 document.getElementById('tiltBtn').addEventListener('click', async e => {
+  const startButton = e.currentTarget;
+  startButton.disabled = true;
   Sound.unlock();
   try {
     if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission){
@@ -34,13 +36,13 @@ document.getElementById('tiltBtn').addEventListener('click', async e => {
       if (r !== 'granted') throw new Error('denied');
     }
     window.addEventListener('deviceorientation', ev => {
-      if (ev.beta === null) return;
+      if (ev.beta === null || ev.gamma === null) return;
       sensorOK = true;
       gx = clamp(ev.gamma / 25, -1, 1);   // left-right
       gy = clamp((ev.beta - 30) / 25, -1, 1); // front-back, 30deg = comfy hold
     });
   } catch (err){ /* fall through to touch steering */ }
-  e.currentTarget.remove();
+  startButton.remove();
   Sound.ding();
 });
 
@@ -74,7 +76,7 @@ Kit.loop((dt, t) => {
   // steering: sensors if granted, else drag anywhere
   let ax = gx, ay = gy;
   const p = Kit.firstPointer();
-  if (!sensorOK && p){ ax = clamp((p.x - Kit.W / 2) / (Kit.W / 3), -1, 1); ay = clamp((p.y - Kit.H / 2) / (Kit.H / 3), -1, 1); }
+  if (p){ ax = clamp((p.x - Kit.W / 2) / (Kit.W / 3), -1, 1); ay = clamp((p.y - Kit.H / 2) / (Kit.H / 3), -1, 1); }
 
   if (win <= 0){
     marble.vx += ax * 1400 * dt; marble.vy += ay * 1400 * dt;
