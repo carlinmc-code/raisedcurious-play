@@ -14,10 +14,13 @@ let f = 0, n = 0;
 const ck = (s, c, x) => { n++; if (!c){ console.log('  FAIL ' + s + (x ? '   ' + x : '')); f++; }
                           else console.log('  ok   ' + s); };
 
-function makeSW({ offline = false, seed = {} } = {}){
+function makeSW({ offline = false, seed = {}, fail = new Set(), poison = new Set() } = {}){
   const caches_ = {};
   for (const k in seed) caches_[k] = new Map(Object.entries(seed[k]));
-  const res = (body, ok = true) => ({ ok, type: 'basic', body, clone(){ return res(body, ok); } });
+  const res = (body, ok = true, mime = null) => ({ ok, type: 'basic', body,
+    ...(mime ? {headers:{get:k=>k==='content-type'?mime:null}} : {}), clone(){ return res(body,ok,mime); } });
+  const mimeOf = url => {const p=new URL(url).pathname;
+    return p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':/\.(png|svg)$/.test(p)?'image/png':/\.(json|webmanifest)$/.test(p)?'application/json':'text/html';};
   /* The real Cache API keys on the absolute request URL. */
   const key = r => new URL(typeof r === 'string' ? r : r.url, ORIGIN).href;
   const store = {
@@ -48,7 +51,7 @@ function makeSW({ offline = false, seed = {} } = {}){
   const sandbox = {
     console, Math, JSON, Promise, Set, Map, URL, Error, Object, Array, String, Number,
     caches: store,
-    fetch: async r => { if (offline) throw new Error('no network'); return res('fresh:' + key(r)); },
+    fetch: async r => { const url=key(r);if (offline||fail.has(url)) throw new Error('no network'); return res('fresh:'+url,true,poison.has(url)?'text/html':mimeOf(url)); },
     Request: function(u, o){ return { url: key(u), mode: (o && o.mode) || 'no-cors' }; },
     importScripts: () => vm.runInContext(readFileSync(ROOT + '/offline-manifest.js', 'utf8'), sandbox)
   };
@@ -132,8 +135,7 @@ const VER = () => { const s = makeSW(); return s.sandbox.OFFLINE.version; };
      now.size >= urls.length, now.size + ' of ' + urls.length + ' kept');
   ck('and the old cache is still cleaned up', !sw.caches_['rc-play-PREVIOUS']);
   const carried = [...now.values()].filter(v => String(v.body).startsWith('saved:')).length;
-  ck('most entries are carried rather than refetched', carried > urls.length * 0.5,
-     carried + ' carried over');
+  ck('new-version executable files are refreshed rather than copied from a stale edition', carried < urls.length * 0.5, carried + ' carried over');
 
   /* And with the network gone, the carried-over bundle still serves. */
   sw.sandbox.fetch = async () => { throw new Error('plane'); };
@@ -156,6 +158,33 @@ const VER = () => { const s = makeSW(); return s.sandbox.OFFLINE.version; };
   ck('the two-device rooms are left alone', e._res === undefined);
   const p = await sw.fire('fetch', { request: { url: ORIGIN + '/x', method: 'POST', mode: 'cors' } });
   ck('non-GET requests are left alone', p._res === undefined);
+}
+
+/* ---- Failed and HTML-poisoned downloads must never claim readiness ---- */
+{
+  const missing = ORIGIN + '/frogworld/';
+  const wrong = ORIGIN + URLS().find(u => u.includes('/assets/toy.js?v='));
+  const fail=new Set([missing]),poison=new Set([wrong]),sw=makeSW({fail,poison});
+  const client={postMessage:m=>sw.posted.push(m)};
+  await sw.fire('install',{}); await sw.fire('activate',{});
+  await sw.fire('message',{data:{type:'download'},source:client});
+  const msg=sw.posted.at(-1);
+  ck('one missing HTML and bad-MIME script report incomplete',msg.type==='incomplete'&&msg.have===msg.total-2,JSON.stringify(msg));
+  ck('bad-MIME HTML never poisons the script cache',!sw.caches_['rc-play-'+VER()].has(wrong));
+  await sw.fire('message',{data:{type:'status'},source:client});
+  ck('status refuses to mark an incomplete bundle ready',sw.posted.at(-1).ready===false);
+  fail.clear();poison.clear();await sw.fire('message',{data:{type:'download'},source:client});
+  ck('retry completes only once all manifest URLs are saved',sw.posted.at(-1).type==='ready'&&sw.posted.at(-1).have===URLS().length);
+}
+/* ---- Keep a usable previous edition when a refresh fails ---- */
+{
+ const previous={};for(const u of URLS())previous[new URL(u,ORIGIN).href]={ok:true,body:'saved:'+u,clone(){return this;}};
+ const fail=new Set([ORIGIN+'/frogworld/']),sw=makeSW({seed:{'rc-play-PREVIOUS':previous},fail});
+ await sw.fire('install',{});await sw.fire('activate',{});
+ ck('failed background refresh retains previous edition',!!sw.caches_['rc-play-PREVIOUS']);
+ sw.sandbox.fetch=async()=>{throw new Error('plane')};
+ const g=await sw.fire('fetch',{request:{url:ORIGIN+'/frogworld/',mode:'navigate',method:'GET'}});
+ ck('offline missing new page falls back to saved previous edition',String(g._resolved.body).startsWith('saved:'));
 }
 console.log(f ? '\n' + f + ' of ' + n + ' FAILED' : '\nall ' + n + ' offline assertions passed');
 process.exit(f ? 1 : 0);

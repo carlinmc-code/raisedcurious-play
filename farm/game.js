@@ -1,4 +1,4 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=7912eea2a343';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=cf879cdaf221';
 import { ANIMALS, FOODS, ALWAYS } from './data.js?v=1';
 
 /* Feed the Farm.

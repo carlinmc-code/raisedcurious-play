@@ -15,7 +15,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
-const SKIP = new Set(['.git', 'scripts', 'node_modules', '.github']);
+const SKIP = new Set(['scripts', 'node_modules', 'tests', 'launcher', 'letters', 'match']);
 /* The iOS launch images are decoration for the moment the app opens, and
    they weigh more than the entire rest of the site. Precaching them would
    double the plane-mode download to remove a white flash. They are left to
@@ -25,7 +25,7 @@ const ASSET = /\.(html|js|css|webmanifest|png|svg|json)$/i;
 
 function walk(dir, out = []){
   for (const name of fs.readdirSync(dir)){
-    if (SKIP.has(name)) continue;
+    if (name.startsWith('.') || SKIP.has(name)) continue;
     const full = path.join(dir, name);
     const st = fs.statSync(full);
     if (st.isDirectory()) walk(full, out);
@@ -38,6 +38,7 @@ function walk(dir, out = []){
    caches by URL. Collect the exact strings the pages actually request. */
 function referenced(files){
   const found = new Set();
+  const known = new Set(files);
   const re = /(?:src|href)\s*=\s*["']([^"']+)["']|from\s*['"]([^'"]+)['"]|importScripts\(\s*['"]([^'"]+)['"]/g;
   for (const f of files){
     if (!/\.(html|js)$/i.test(f)) continue;
@@ -49,7 +50,7 @@ function referenced(files){
       if (!raw || /^(https?:|data:|mailto:|#|\/\/)/.test(raw)) continue;
       const url = raw.startsWith('/') ? raw : path.posix.normalize(path.posix.join(dir, raw));
       if (!ASSET.test(url.split('?')[0])) continue;
-      if (NOT_OFFLINE.test(url)) continue;
+      if (NOT_OFFLINE.test(url) || !known.has(url.split('?')[0])) continue;
       found.add(url);
     }
   }
