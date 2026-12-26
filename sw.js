@@ -13,7 +13,7 @@
    assets are versioned in their URLs already; and the cache is named after a
    hash of the whole site, so a deploy quietly abandons the previous one. */
 
-importScripts('/offline-manifest.js?v=cf879cdaf221');
+importScripts('/offline-manifest.js?v=7085a420810c');
 
 const VERSION = self.OFFLINE.version;
 const CACHE = 'rc-play-' + VERSION;
@@ -175,7 +175,7 @@ async function downloadAll(client){
         } catch (_) {}
         done++;
         if (done % 4 === 0 || done === URLS.length)
-          say({ type:'progress',done,total:URLS.length });
+          say({ type:'progress',done,total:URLS.length,version:VERSION });
       }
     }
     await Promise.all([worker(),worker(),worker(),worker()]);

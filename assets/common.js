@@ -23,4 +23,4 @@ export function shell(title,subtitle){document.title=`${title} · RaisedCurious 
 /* Offline. Registering from here as well as the hub means a child who
    opens a game directly still gets the site saved on their device. */
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0)
-  navigator.serviceWorker.register('/sw.js?v=cf879cdaf221').catch(function(){});
+  navigator.serviceWorker.register('/sw.js?v=7085a420810c').catch(function(){});
