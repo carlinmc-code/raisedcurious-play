@@ -1,4 +1,4 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=7085a420810c';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=fb84c1214dbb';
 import { SPECIES, HABITATS } from './data.js?v=1';
 
 /* Frog World.

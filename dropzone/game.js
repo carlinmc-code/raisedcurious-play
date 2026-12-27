@@ -1,4 +1,4 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=7085a420810c';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=fb84c1214dbb';
 /* A pegboard. Tap anywhere along the top and something falls, pinging off
    pegs into one of the bins. Over time the bins fill up and the middle ones
    fill fastest, which is the quiet point of the whole thing. */
