@@ -1,5 +1,5 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=b62af639df5b';
-import { createTable, joinSheet, codeFromUrl, online } from '../assets/table.js?v=b62af639df5b';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=720da96b91c4';
+import { createTable, joinSheet, codeFromUrl, online } from '../assets/table.js?v=720da96b91c4';
 import { LINES, empty, other, isFull, winLine, robotCell } from './rules.js?v=1';
 
 /* Three in a Row.
