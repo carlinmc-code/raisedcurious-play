@@ -1,6 +1,6 @@
 /* Feed the Farm - who lives here, what they like, and what they say.
    Kept out of the game code so another animal is an entry rather than a new
-   branch. `voice` is a little score for the synth in assets/toy.js?v=7085a420810c each step
+   branch. `voice` is a little score for the synth in assets/toy.js?v=fb84c1214dbb each step
    is a note, `at` is when it starts. */
 
 export const FOODS = {
