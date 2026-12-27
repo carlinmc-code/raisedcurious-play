@@ -13,7 +13,7 @@
    assets are versioned in their URLs already; and the cache is named after a
    hash of the whole site, so a deploy quietly abandons the previous one. */
 
-importScripts('/offline-manifest.js?v=627514bf2718');
+importScripts('/offline-manifest.js?v=b62af639df5b');
 
 const VERSION = self.OFFLINE.version;
 const CACHE = 'rc-play-' + VERSION;

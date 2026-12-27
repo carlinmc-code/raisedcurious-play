@@ -4,12 +4,13 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Noise Maker</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/kit.css?v=627514bf2718">
+<link rel="stylesheet" href="../shared/kit.css?v=b62af639df5b">
 </head>
 <body>
 <canvas id="stage"></canvas>
-<script src="../shared/kit.js?v=627514bf2718"></script>
+<script src="../shared/kit.js?v=b62af639df5b"></script>
 <script src="animal-sounds-v1.js"></script>
+<script src="soundboard-audio-v2.js"></script>
 <script>
 'use strict';
 /* A wall of pads that make noises. Pick a kit at the bottom, then bash away —
@@ -19,57 +20,28 @@ Kit.init('🥁', 'Noise Maker');
     Kit.guide([{type:'tap',x:.30,y:.50},{type:'tap',x:.62,y:.50}]);
 const ctx = Kit.ctx;
 
-/* ---------- one extra sound source: filtered noise, for real drums ----------
-   kit.js gives us oscillators; a hi-hat needs noise. Built on Sound.ctx so it
-   stays soft-synth — no samples, no files, nothing to download. */
-function noise(dur, vol, freq, high){
-  if (!Sound.on || !Sound.ctx) return;
-  const c = Sound.ctx, n = Math.max(1, Math.floor(c.sampleRate * dur));
-  const buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-  const src = c.createBufferSource(); src.buffer = buf;
-  const flt = c.createBiquadFilter(); flt.type = high ? 'highpass' : 'lowpass';
-  flt.frequency.value = freq;
-  const g = c.createGain(); g.gain.setValueAtTime(vol, c.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
-  src.connect(flt); flt.connect(g); g.connect(c.destination);
-  src.start();
-}
 const later = (ms, fn) => ms ? setTimeout(fn, ms) : fn();
-
-/* ---------- pad recipes ----------
-   n(freq, to, dur, type, vol, delay) = one oscillator burst
-   z(dur, vol, cutoff, high, delay)   = one noise burst                     */
-const n = (f, to, d, t, v, at) => ({ f, to: to || f, d, t: t || 'sine', v: v || 0.09, at: at || 0 });
-const z = (d, v, f, high, at) => ({ z: 1, d, v, f, high, at: at || 0 });
-
-const PENT = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880, 1047, 1175];   // C pentatonic, no wrong notes
-const BLUES = [262, 311, 349, 370, 392, 466, 523, 622, 698, 740, 784, 932];
-
-function keysPad(f, i){
-  return { i: '🎵', h: 210 + i * 9, s: [n(f, f, 0.55, 'triangle', 0.10), n(f * 2, f * 2, 0.35, 'sine', 0.035)] };
+const PENT = [60,62,64,67,69,72,74,76,79,81,84,86]; // C pentatonic
+const BLUES = [60,63,65,66,67,70,72,75,77,78,79,82]; // C blues
+const hz = midi => 440 * 2 ** ((midi - 69) / 12);
+const ANCHORS = {
+  piano: [{sample:'piano-c4',midi:60,hz:261.49},{sample:'piano-c5',midi:72,hz:522.92},{sample:'piano-c6',midi:84,hz:1042.15}],
+  sax: [{sample:'sax-c4',midi:60,hz:261.71},{sample:'sax-c5',midi:72,hz:523.49}],
+  bell: [{sample:'bell-c4',midi:60,hz:261.66},{sample:'bell-c5',midi:72,hz:523.38},{sample:'bell-c6',midi:84,hz:1045.66}]
+};
+function tuned(midi, family, icon, hue) {
+  const anchor = ANCHORS[family].reduce((a,b) => Math.abs(b.midi-midi)<Math.abs(a.midi-midi)?b:a);
+  return {i:icon,h:hue,sample:anchor.sample,rate:hz(midi)/anchor.hz,midi};
 }
-function bellPad(f, i){
-  return { i: '🔔', h: 44 + i * 4, s: [n(f * 2, f * 2, 1.1, 'sine', 0.085), n(f * 3, f * 3, 0.7, 'sine', 0.03, 20)] };
-}
-function hornPad(f, i){
-  return { i: '🎷', h: 18 + i * 5,
-           s: [n(f, f * 0.98, 0.5, 'sawtooth', 0.075), n(f * 1.005, f * 0.99, 0.5, 'sawtooth', 0.05, 12)] };
-}
-
+const keysPad = (m,i) => tuned(m,'piano','🎵',210+i*9);
+const hornPad = (m,i) => tuned(m,'sax','🎷',18+i*5);
+const bellPad = (m,i) => tuned(m,'bell','🔔',44+i*4);
+const fx = (i,h,sample) => ({i,h,sample});
 const DRUMS = [
-  { i: '🥁', h: 8,   s: [n(150, 45, 0.28, 'sine', 0.22)], z: [z(0.05, 0.06, 300)] },              // kick
-  { i: '🪘', h: 28,  s: [n(210, 150, 0.16, 'triangle', 0.12)], z: [z(0.17, 0.16, 1800, 1)] },     // snare
-  { i: '✨', h: 190, z: [z(0.05, 0.10, 7000, 1)] },                                                // closed hat
-  { i: '💫', h: 200, z: [z(0.34, 0.09, 6000, 1)] },                                                // open hat
-  { i: '🟠', h: 20,  s: [n(160, 90, 0.3, 'sine', 0.16)] },                                         // low tom
-  { i: '🟡', h: 45,  s: [n(240, 140, 0.26, 'sine', 0.15)] },                                       // mid tom
-  { i: '👏', h: 320, z: [z(0.06, 0.13, 2200, 1), z(0.05, 0.10, 2400, 1, 22), z(0.09, 0.09, 2000, 1, 44)] },
-  { i: '💥', h: 55,  z: [z(1.1, 0.10, 5000, 1)] },                                                 // crash
-  { i: '🔔', h: 50,  s: [n(800, 800, 0.3, 'square', 0.07), n(1200, 1200, 0.28, 'square', 0.05)] }, // cowbell
-  { i: '🔸', h: 15,  s: [n(1600, 900, 0.06, 'square', 0.07)], z: [z(0.04, 0.06, 4000, 1)] },       // rim
-  { i: '🥁', h: 350, s: [n(120, 38, 0.34, 'sine', 0.22)], z: [z(0.05, 0.05, 250)] },               // deep kick
-  { i: '💥', h: 275, z: [z(1.6, 0.09, 3500, 1)] }                                                  // long crash
+  fx('🥁',8,'kick'),fx('🪘',28,'snare'),fx('✨',190,'hat-closed'),
+  fx('💫',200,'hat-open'),fx('🟠',20,'tom-low'),fx('🟡',45,'tom-mid'),
+  fx('👏',320,'clap'),fx('💥',55,'crash'),fx('🔔',50,'cowbell'),
+  fx('🔸',15,'rim'),fx('🥁',350,'kick-deep'),fx('💥',275,'crash-long')
 ];
 
 const BARN = [
@@ -86,26 +58,18 @@ const BARN = [
   { i: '🐭', h: 320, animal: 'mouse' },
   { i: '🐝', h: 50, animal: 'bee' }
 ];
-const animalSounds=createAnimalSounds(Sound);
+const animalSounds = createAnimalSounds(Sound);
+const boardSounds = createPadSounds(Sound);
 animalSounds.preload();
-document.addEventListener('visibilitychange', ()=>{if(document.hidden)animalSounds.stop();});
-window.addEventListener('pagehide',()=>animalSounds.stop());
+const stopSounds = () => { animalSounds.stop(); boardSounds.stop(); };
+document.addEventListener('visibilitychange', () => { if(document.hidden) stopSounds(); });
+window.addEventListener('pagehide', stopSounds);
 
 const SPACE = [
-  { i: '🚀', h: 20,  s: [n(90, 60, 0.9, 'sawtooth', 0.10)], z: [z(0.9, 0.12, 500)] },                            // liftoff
-  { i: '🛸', h: 180, s: [n(600, 900, 0.3, 'sine', 0.07), n(900, 600, 0.3, 'sine', 0.07, 300)] },                 // hovering saucer
-  { i: '⭐', h: 55,  s: [n(1600, 1600, 0.14, 'sine', 0.07), n(2100, 2100, 0.14, 'sine', 0.06, 90),
-                         n(2600, 2600, 0.2, 'sine', 0.05, 180)] },                                               // twinkle
-  { i: '👽', h: 120, s: [n(420, 620, 0.12, 'square', 0.06), n(620, 420, 0.12, 'square', 0.06, 120),
-                         n(420, 700, 0.16, 'square', 0.06, 240)] },                                              // alien chatter
-  { i: '☄️', h: 200, s: [n(1400, 180, 0.55, 'sawtooth', 0.08)], z: [z(0.5, 0.07, 2400, 1)] },                    // comet
-  { i: '🪐', h: 260, s: [n(70, 70, 1.4, 'sine', 0.11), n(105, 105, 1.2, 'sine', 0.05, 60)] },                    // planet hum
-  { i: '🛰️', h: 150, s: [n(1500, 1500, 0.5, 'sine', 0.07)] },                                                    // radar ping
-  { i: '🌙', h: 230, s: [n(330, 330, 1.0, 'triangle', 0.07), n(494, 494, 0.9, 'triangle', 0.04, 80)] },          // moon drift
-  { i: '💫', h: 300, s: [n(200, 1800, 0.5, 'sine', 0.07)] },                                                     // warp up
-  { i: '🔭', h: 195, s: [n(1200, 1200, 0.08, 'square', 0.05), n(1200, 1200, 0.08, 'square', 0.05, 200)] },       // scanner blip
-  { i: '⚡', h: 60,  s: [n(1800, 200, 0.16, 'sawtooth', 0.10)] },                                                 // zap
-  { i: '🌌', h: 275, z: [z(1.8, 0.07, 900)] }                                                                    // deep space wash
+  fx('🚀',20,'rocket'),fx('🛸',180,'saucer'),fx('⭐',55,'star'),
+  fx('👽',120,'alien'),fx('☄️',200,'comet'),fx('🪐',260,'planet'),
+  fx('🛰️',150,'satellite'),fx('🌙',230,'moon'),fx('💫',300,'warp'),
+  fx('🔭',195,'scanner'),fx('⚡',60,'zap'),fx('🌌',275,'galaxy')
 ];
 
 const THEMES = [
@@ -117,16 +81,14 @@ const THEMES = [
   { id: 'bells', icon: '🔔', pads: PENT.map(bellPad) }
 ];
 let theme = THEMES[0];
+boardSounds.preload(THEMES.flatMap(t => t.pads));
 
 /* ---------- playing a pad ---------- */
 function hit(k){
   const pad = theme.pads[k];
   if (!pad) return;
   if (pad.animal) animalSounds.play(pad.animal);
-  else {
-    for (const s of pad.s || []) later(s.at, () => Sound.tone(s.f, s.d, s.t, s.v, s.to - s.f));
-    for (const q of pad.z || []) later(q.at, () => noise(q.d, q.v, q.f, q.high));
-  }
+  else boardSounds.play(theme.id, pad, k);
   const c = cellOf(k);
   cells[k].flash = 1; cells[k].squash = 1;
   rings.push({ x: c.cx, y: c.cy, r: Math.min(c.w, c.h) * 0.22, life: 0.55, age: 0, h: pad.h });
@@ -167,7 +129,6 @@ const at = new Map();                            // pointerId -> pad it is curre
 // Handle even a very quick tap in the original user gesture. The shared Kit
 // has already unlocked audio; remember the pointer to avoid a second hit.
 Kit.canvas.addEventListener('pointerdown', e => {
-  if (theme.id !== 'barn') return;
   const k=padAt(e.clientX,e.clientY);
   at.set(e.pointerId,k);
   if(k>=0)hit(k);
@@ -245,9 +206,10 @@ Kit.loop(dt => {
 
 /* ---------- kit picker ---------- */
 Kit.tray(THEMES.map(t => ({ id: t.id, icon: t.icon })), id => {
-  animalSounds.stop();
+  stopSounds();
   theme = THEMES.find(t => t.id === id) || THEMES[0];
   if(theme.id==='barn')animalSounds.warm();
+  else boardSounds.warm(theme.pads);
   for (let k = 0; k < cells.length; k++) later(k * 22, () => { if (cells[k]) cells[k].flash = 0.7; });
   Sound.tone(700, 0.1, 'sine', 0.05, 250);
 }, 'keys');

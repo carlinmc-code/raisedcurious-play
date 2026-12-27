@@ -25,6 +25,7 @@ const fetcher=async url=>{
 const sandbox={console,fetch:fetcher,Sound,Kit,document:{hidden:false,addEventListener:(n,f)=>listeners[n]=f},window:{addEventListener:(n,f)=>listeners[n]=f},rand:(a,b)=>(a+b)/2,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),setTimeout:()=>0,TextDecoder,TextEncoder};
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(root+'/noises/animal-sounds-v1.js','utf8'),sandbox);
+vm.runInContext(fs.readFileSync(root+'/noises/soundboard-audio-v2.js','utf8'),sandbox);
 const html=fs.readFileSync(root+'/noises/index.html','utf8');
 vm.runInContext(html.match(/<script>\s*('use strict';[\s\S]*?)<\/script>/)[1],sandbox);
 const check=(label,expr)=>{assert.ok(expr,label);console.log('PASS',label)};
@@ -32,7 +33,7 @@ const run=s=>vm.runInContext(s,sandbox);
 check('all twelve animal icons map in the expected order',JSON.stringify(run('BARN.map(p=>[p.i,p.animal])'))===JSON.stringify(ids.map((id,i)=>[emojis[i],id])));
 check('no oscillator fallback on animal pads',run('BARN.every(p=>!p.s&&!p.z)'));
 await new Promise(r=>setImmediate(r));
-check('all twelve clips preload exactly once',JSON.stringify(loads)===JSON.stringify(ids));
+check('all twelve clips preload exactly once',JSON.stringify(loads.filter(id=>ids.includes(id)))===JSON.stringify(ids));
 run("Kit.pick('barn')");
 await new Promise(r=>setImmediate(r));resolveCat();await new Promise(r=>setImmediate(r));
 for(let i=0;i<ids.length;i++){
