@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "modules": {
+    "M001": {
+      "version": "0.1.0",
+      "files": {
+        "diagnostics.mjs": "09ffa80632ea33739361ebc4d20dd6c96652437a09b2f48e5019190558e23a24"
+      },
+      "package": "diagnostics.mjs",
+      "maturity": "contract_candidate",
+      "sourceCommit": "375abefbac3f4fb42ba05f49c931fd9fcd5f8fee",
+      "adapter": {
+        "id": "rc-local-diagnostics",
+        "version": "0.1.0",
+        "candidate": true,
+        "path": "assets/rc-local-diagnostics-v0.1.0.js",
+        "sha256": "19491e9c47b3e2b597ba5884b0eeefc0ecbb0a4d00cccc41b46a6d8552363978",
+        "transport": "none"
+      }
+    }
+  }
+}

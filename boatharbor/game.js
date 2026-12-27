@@ -1,4 +1,4 @@
-import {boot,Sound,settings,clamp} from '../assets/toy.js?v=b62af639df5b';
+import {boot,Sound,settings,clamp} from '../assets/toy.js?v=9f1b324ba062';
 import {round,emoji,cloud,burst,particles} from '../assets/new-toys.js?v=1';
 import {createHarbor,HULLS,LOADS,load,tickHarbor} from './model.js?v=1';
 let harbor=createHarbor(),tool='crate',W=0,H=0,water=300,area=400,clock=0,fx=[],moving=null;

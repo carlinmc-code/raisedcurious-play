@@ -1,4 +1,4 @@
-import {boot,Sound,settings,clamp} from '../assets/toy.js?v=b62af639df5b';
+import {boot,Sound,settings,clamp} from '../assets/toy.js?v=9f1b324ba062';
 import {emoji,cloud,round,burst,particles} from '../assets/new-toys.js?v=1';
 import {createYard,connectLine,addTrain,tickYard,erase,point,key,COLS,ROWS} from './model.js?v=1';
 let yard=createYard(),tool='track',last=null,dragId=null,W=0,H=0,cell=40,ox=0,oy=0,clock=0,fx=[];
