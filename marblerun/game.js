@@ -1,4 +1,4 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=720da96b91c4';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=9f1b324ba062';
 
 /* Marble Run.
    Grid of one-cell pieces. Each piece owns a path from an entry port to an

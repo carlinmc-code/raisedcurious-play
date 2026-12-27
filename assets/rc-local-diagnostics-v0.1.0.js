@@ -84,22 +84,22 @@ function attachLocalDiagnostics({win,doc,app,activity,release}){
   if(win.location.hash==='#rc-debug')try{win.history.replaceState(null,'',win.location.pathname+win.location.search)}catch{}
  }
  win.addEventListener('error',onError,true);win.addEventListener('unhandledrejection',onRejection);win.addEventListener('pagehide',stop,{once:true});
- const button=(label,handler)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',handler);return b};
+ const button=(label,handler)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.style.cssText='min-height:44px;min-width:44px;padding:10px 14px;margin:4px;border:1px solid #2d5a3d;border-radius:8px;background:#f4f8f3;color:#173527;font:600 14px system-ui;touch-action:manipulation;cursor:pointer';b.addEventListener('click',handler);return b};
  function mount(){
   if(!session.active||!doc.body||trigger)return;
   trigger=button('Diagnostics',()=>{panel.hidden=false;refresh();report.focus()});
-  trigger.style.cssText='position:fixed;top:12px;right:12px;z-index:2147483646;padding:10px;background:#fff;color:#173527;border:1px solid #173527;border-radius:8px;font:600 13px system-ui;touch-action:manipulation';
+  trigger.style.cssText='position:fixed;top:12px;right:12px;z-index:2147483646;min-height:44px;padding:10px;background:#fff;color:#173527;border:1px solid #173527;border-radius:8px;font:600 13px system-ui;touch-action:manipulation';
   panel=doc.createElement('section');panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Parent diagnostics');
-  panel.style.cssText='position:fixed;inset:8px;z-index:2147483647;max-width:560px;margin:auto;max-height:90dvh;overflow:auto;background:#fff;color:#173527;border:2px solid #173527;border-radius:12px;padding:16px;font:16px system-ui;box-sizing:border-box;touch-action:pan-y';
-  const addText=(tag,text)=>{const el=doc.createElement(tag);el.textContent=text;panel.append(el);return el};
+  panel.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:calc(100% - 24px);z-index:2147483647;max-width:560px;max-height:90vh;max-height:90dvh;overflow:auto;background:#fff;color:#173527;border:2px solid #173527;border-radius:12px;padding:18px;font:16px/1.45 system-ui;box-sizing:border-box;touch-action:pan-y;box-shadow:0 12px 48px #0006';
+  const addText=(tag,text)=>{const el=doc.createElement(tag);el.textContent=text;el.style.margin=tag==='h2'?'0 0 8px':'8px 0';panel.append(el);return el};
   addText('h2','Parent diagnostics');
   addText('p','Local only. No report is sent automatically. Select a symptom, then copy the technical summary if you choose.');
-  const label=addText('label','What went wrong?');const select=doc.createElement('select');select.id='rc-debug-symptom';label.htmlFor=select.id;
+  const label=addText('label','What went wrong?');const select=doc.createElement('select');select.id='rc-debug-symptom';label.htmlFor=select.id;label.style.display='block';label.style.fontWeight='600';select.style.cssText='display:block;width:100%;min-height:44px;padding:8px;border:1px solid #2d5a3d;border-radius:8px;background:#fff;color:#173527;font:16px system-ui;margin-bottom:4px';
   for(const [code,title] of [['unexpected_failure','Game stopped or did not load'],['audio_playback','Sound did not play'],['permission_denied','Camera or permission issue'],['offline_cache','Offline game did not load'],['touch_target','Tap or drag did not work'],['slow_render','Game is slow'],['ui_layout','Layout is misplaced']]){
    const o=doc.createElement('option');o.value=code;o.textContent=title;select.append(o);
   }
   panel.append(select,button('Add symptom',()=>capture('compatibility',select.value,select.value==='audio_playback'?'audio':select.value==='offline_cache'?'offline':'interaction')));
-  report=doc.createElement('textarea');report.readOnly=true;report.setAttribute('aria-label','Sanitized diagnostic summary');report.rows=11;report.style.cssText='display:block;width:100%;box-sizing:border-box;font:12px monospace;margin:12px 0';panel.append(report);
+  report=doc.createElement('textarea');report.readOnly=true;report.setAttribute('aria-label','Sanitized diagnostic summary');report.rows=11;report.style.cssText='display:block;width:100%;box-sizing:border-box;font:13px/1.4 monospace;margin:12px 0;padding:8px;border-radius:8px;border:1px solid #bac7bd;max-height:30vh;min-height:100px;resize:vertical';panel.append(report);
   const status=addText('p','');status.setAttribute('role','status');
   panel.append(button('Copy summary',async()=>{refresh();try{await win.navigator.clipboard.writeText(report.value);status.textContent='Copied. You decide where to share it.'}catch{report.focus();report.select();status.textContent='Select and copy the summary manually.'}}),
     button('Clear',()=>{session.clear();refresh();status.textContent='Cleared.'}),
