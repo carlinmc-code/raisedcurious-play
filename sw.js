@@ -13,7 +13,7 @@
    assets are versioned in their URLs already; and the cache is named after a
    hash of the whole site, so a deploy quietly abandons the previous one. */
 
-importScripts('/offline-manifest.js?v=fb84c1214dbb');
+importScripts('/offline-manifest.js?v=627514bf2718');
 
 const VERSION = self.OFFLINE.version;
 const CACHE = 'rc-play-' + VERSION;
@@ -33,6 +33,7 @@ function validResponse(url, res) {
   if (/\.js$/i.test(path)) return /javascript|ecmascript/.test(mime);
   if (/\.css$/i.test(path)) return mime.includes('text/css');
   if (/\.(png|svg)$/i.test(path)) return mime.startsWith('image/');
+  if (/\.mp3$/i.test(path)) return mime.startsWith('audio/');
   if (/\.(json|webmanifest)$/i.test(path)) return mime.includes('json') || mime.includes('manifest');
   if (path.endsWith('/') || /\.html$/i.test(path)) return mime.includes('text/html');
   return true;

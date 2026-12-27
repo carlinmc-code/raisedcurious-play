@@ -4,11 +4,12 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Noise Maker</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/kit.css?v=fb84c1214dbb">
+<link rel="stylesheet" href="../shared/kit.css?v=627514bf2718">
 </head>
 <body>
 <canvas id="stage"></canvas>
-<script src="../shared/kit.js?v=fb84c1214dbb"></script>
+<script src="../shared/kit.js?v=627514bf2718"></script>
+<script src="animal-sounds-v1.js"></script>
 <script>
 'use strict';
 /* A wall of pads that make noises. Pick a kit at the bottom, then bash away —
@@ -72,23 +73,23 @@ const DRUMS = [
 ];
 
 const BARN = [
-  { i: '🐄', h: 24,  s: [n(150, 132, 0.55, 'sawtooth', 0.11), n(300, 250, 0.5, 'sawtooth', 0.03, 40)] },         // moo
-  { i: '🐔', h: 45,  s: [n(920, 660, 0.05, 'square', 0.07), n(860, 620, 0.05, 'square', 0.07, 110),
-                         n(700, 320, 0.2, 'sawtooth', 0.08, 230)] },                                             // bok bawk
-  { i: '🐷', h: 330, s: [n(300, 190, 0.11, 'sawtooth', 0.10), n(280, 170, 0.13, 'sawtooth', 0.09, 150)] },       // oink
-  { i: '🐑', h: 200, s: [n(420, 360, 0.16, 'sawtooth', 0.08), n(390, 330, 0.14, 'sawtooth', 0.07, 150),
-                         n(370, 300, 0.2, 'sawtooth', 0.07, 290)] },                                             // baa
-  { i: '🐴', h: 30,  s: [n(620, 300, 0.45, 'sawtooth', 0.09), n(520, 260, 0.3, 'sawtooth', 0.06, 120)] },        // neigh
-  { i: '🐕', h: 15,  s: [n(300, 150, 0.1, 'square', 0.12), n(260, 130, 0.12, 'square', 0.1, 170)] },             // woof
-  { i: '🐈', h: 290, s: [n(620, 880, 0.22, 'sine', 0.09), n(880, 520, 0.3, 'sine', 0.08, 200)] },                // meow
-  { i: '🦆', h: 55,  s: [n(430, 250, 0.13, 'sawtooth', 0.10), n(378, 228, 0.15, 'sawtooth', 0.085, 150)] },      // quack
-  { i: '🐐', h: 80,  s: [n(500, 430, 0.13, 'sawtooth', 0.08), n(470, 390, 0.12, 'sawtooth', 0.07, 130),
-                         n(450, 360, 0.15, 'sawtooth', 0.07, 250)] },                                            // maaa
-  { i: '🦃', h: 10,  s: [n(500, 380, 0.06, 'sawtooth', 0.08), n(520, 400, 0.06, 'sawtooth', 0.08, 80),
-                         n(480, 340, 0.06, 'sawtooth', 0.08, 160), n(460, 300, 0.12, 'sawtooth', 0.08, 240)] },  // gobble
-  { i: '🐭', h: 320, s: [n(1900, 1500, 0.07, 'sine', 0.07), n(2100, 1600, 0.06, 'sine', 0.06, 90)] },            // squeak
-  { i: '🐝', h: 50,  s: [n(190, 205, 0.2, 'sawtooth', 0.06), n(205, 185, 0.22, 'sawtooth', 0.06, 190)] }         // buzz
+  { i: '🐄', h: 24, animal: 'cow' },
+  { i: '🐔', h: 45, animal: 'hen' },
+  { i: '🐷', h: 330, animal: 'pig' },
+  { i: '🐑', h: 200, animal: 'sheep' },
+  { i: '🐴', h: 30, animal: 'horse' },
+  { i: '🐕', h: 15, animal: 'dog' },
+  { i: '🐈', h: 290, animal: 'cat' },
+  { i: '🦆', h: 55, animal: 'duck' },
+  { i: '🐐', h: 80, animal: 'goat' },
+  { i: '🦃', h: 10, animal: 'turkey' },
+  { i: '🐭', h: 320, animal: 'mouse' },
+  { i: '🐝', h: 50, animal: 'bee' }
 ];
+const animalSounds=createAnimalSounds(Sound);
+animalSounds.preload();
+document.addEventListener('visibilitychange', ()=>{if(document.hidden)animalSounds.stop();});
+window.addEventListener('pagehide',()=>animalSounds.stop());
 
 const SPACE = [
   { i: '🚀', h: 20,  s: [n(90, 60, 0.9, 'sawtooth', 0.10)], z: [z(0.9, 0.12, 500)] },                            // liftoff
@@ -121,8 +122,11 @@ let theme = THEMES[0];
 function hit(k){
   const pad = theme.pads[k];
   if (!pad) return;
-  for (const s of pad.s || []) later(s.at, () => Sound.tone(s.f, s.d, s.t, s.v, s.to - s.f));
-  for (const q of pad.z || []) later(q.at, () => noise(q.d, q.v, q.f, q.high));
+  if (pad.animal) animalSounds.play(pad.animal);
+  else {
+    for (const s of pad.s || []) later(s.at, () => Sound.tone(s.f, s.d, s.t, s.v, s.to - s.f));
+    for (const q of pad.z || []) later(q.at, () => noise(q.d, q.v, q.f, q.high));
+  }
   const c = cellOf(k);
   cells[k].flash = 1; cells[k].squash = 1;
   rings.push({ x: c.cx, y: c.cy, r: Math.min(c.w, c.h) * 0.22, life: 0.55, age: 0, h: pad.h });
@@ -160,6 +164,14 @@ function padAt(x, y){
 
 /* ---------- input: tap, hold, or drag across pads ---------- */
 const at = new Map();                            // pointerId -> pad it is currently over
+// Handle even a very quick tap in the original user gesture. The shared Kit
+// has already unlocked audio; remember the pointer to avoid a second hit.
+Kit.canvas.addEventListener('pointerdown', e => {
+  if (theme.id !== 'barn') return;
+  const k=padAt(e.clientX,e.clientY);
+  at.set(e.pointerId,k);
+  if(k>=0)hit(k);
+});
 function pointers(){
   for (const [id, p] of Kit.pointers){
     const k = padAt(p.x, p.y);
@@ -233,7 +245,9 @@ Kit.loop(dt => {
 
 /* ---------- kit picker ---------- */
 Kit.tray(THEMES.map(t => ({ id: t.id, icon: t.icon })), id => {
+  animalSounds.stop();
   theme = THEMES.find(t => t.id === id) || THEMES[0];
+  if(theme.id==='barn')animalSounds.warm();
   for (let k = 0; k < cells.length; k++) later(k * 22, () => { if (cells[k]) cells[k].flash = 0.7; });
   Sound.tone(700, 0.1, 'sine', 0.05, 250);
 }, 'keys');

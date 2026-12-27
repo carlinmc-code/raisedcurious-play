@@ -21,7 +21,7 @@ const SKIP = new Set(['scripts', 'node_modules', 'tests', 'launcher', 'letters',
    double the plane-mode download to remove a white flash. They are left to
    the runtime cache instead: a device fetches only its own one, once. */
 const NOT_OFFLINE = /\/assets\/icons\/splash-/;
-const ASSET = /\.(html|js|css|webmanifest|png|svg|json)$/i;
+const ASSET = /\.(html|js|css|webmanifest|png|svg|json|mp3)$/i;
 
 function walk(dir, out = []){
   for (const name of fs.readdirSync(dir)){

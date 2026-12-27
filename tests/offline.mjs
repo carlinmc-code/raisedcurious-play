@@ -20,7 +20,7 @@ function makeSW({ offline = false, seed = {}, fail = new Set(), poison = new Set
   const res = (body, ok = true, mime = null) => ({ ok, type: 'basic', body,
     ...(mime ? {headers:{get:k=>k==='content-type'?mime:null}} : {}), clone(){ return res(body,ok,mime); } });
   const mimeOf = url => {const p=new URL(url).pathname;
-    return p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':/\.(png|svg)$/.test(p)?'image/png':/\.(json|webmanifest)$/.test(p)?'application/json':'text/html';};
+    return p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':p.endsWith('.mp3')?'audio/mpeg':/\.(png|svg)$/.test(p)?'image/png':/\.(json|webmanifest)$/.test(p)?'application/json':'text/html';};
   /* The real Cache API keys on the absolute request URL. */
   const key = r => new URL(typeof r === 'string' ? r : r.url, ORIGIN).href;
   const store = {
@@ -118,6 +118,10 @@ const VER = () => { const s = makeSW(); return s.sandbox.OFFLINE.version; };
   const mt = URLS().find(u => u.includes('matter.min.js'));
   const m = await sw.fire('fetch', { request: { url: ORIGIN + mt, method: 'GET', mode: 'no-cors' } });
   ck('offline, the physics library still comes back', !!m._resolved, mt);
+  const animals=URLS().filter(u=>u.startsWith('/noises/animal-audio-v1/')&&u.endsWith('.mp3'));
+  ck('all 12 animal clips are in the full offline bundle',animals.length===12);
+  const cachedAnimals=await Promise.all(animals.map(u=>sw.fire('fetch',{request:{url:ORIGIN+u,method:'GET',mode:'cors'}})));
+  ck('all 12 animal clips can be retrieved offline',cachedAnimals.every(e=>e._resolved?.headers?.get('content-type')==='audio/mpeg'));
   const u = await sw.fire('fetch', { request: { url: ORIGIN + '/nowhere/', method: 'GET', mode: 'navigate' } });
   ck('offline, an unknown page falls back to the hub', !!u._resolved);
 }
@@ -164,13 +168,15 @@ const VER = () => { const s = makeSW(); return s.sandbox.OFFLINE.version; };
 {
   const missing = ORIGIN + '/frogworld/';
   const wrong = ORIGIN + URLS().find(u => u.includes('/assets/toy.js?v='));
-  const fail=new Set([missing]),poison=new Set([wrong]),sw=makeSW({fail,poison});
+  const wrongAudio=ORIGIN+'/noises/animal-audio-v1/cow.mp3';
+  const fail=new Set([missing]),poison=new Set([wrong,wrongAudio]),sw=makeSW({fail,poison});
   const client={postMessage:m=>sw.posted.push(m)};
   await sw.fire('install',{}); await sw.fire('activate',{});
   await sw.fire('message',{data:{type:'download'},source:client});
   const msg=sw.posted.at(-1);
-  ck('one missing HTML and bad-MIME script report incomplete',msg.type==='incomplete'&&msg.have===msg.total-2,JSON.stringify(msg));
+  ck('one missing HTML and bad-MIME script/audio report incomplete',msg.type==='incomplete'&&msg.have===msg.total-3,JSON.stringify(msg));
   ck('bad-MIME HTML never poisons the script cache',!sw.caches_['rc-play-'+VER()].has(wrong));
+  ck('bad-MIME HTML never poisons the audio cache',!sw.caches_['rc-play-'+VER()].has(wrongAudio));
   await sw.fire('message',{data:{type:'status'},source:client});
   ck('status refuses to mark an incomplete bundle ready',sw.posted.at(-1).ready===false);
   fail.clear();poison.clear();await sw.fire('message',{data:{type:'download'},source:client});
