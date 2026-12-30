@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const source=fs.readFileSync(new URL('../trainyard/model.js',import.meta.url),'utf8');
+const {createYard,createDelivery,tickDelivery,tickYard,connectLine}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const free=createYard();connectLine(free,[0,0],[0,2]);const before=free.edges.size;
+const m=createDelivery();assert.notEqual(m.yard,free);const p=m.yard.trains[0].p;tickDelivery(m,0.05);assert.equal(m.yard.trains[0].p,p);
+m.started=true;let done=0;for(let i=0;i<2000;i++)tickDelivery(m,.05,()=>done++);assert.equal(m.complete,true);assert.equal(done,1);assert.equal(m.yard.trains[0].cargo,false);assert.equal(free.edges.size,before);
+const fork=createDelivery(1);fork.started=true;fork.yard.switches.set('4,2',1);let deliveries=0;for(let i=0;i<2000;i++)tickDelivery(fork,.05,()=>deliveries++);assert.equal(fork.complete,true);assert.equal(deliveries,1);
+const third=createDelivery(2);third.started=true;for(let i=0;i<2000;i++)tickDelivery(third,.05);assert.equal(third.complete,true);
+assert.equal(createDelivery(3).task.destination,m.task.destination);assert.equal(free.trains.length,1);tickYard(free,.05);assert(free.trains[0].p>0);
+console.log('PASS: free yard isolation, paused start, 3 missions, switch diversion, one-time delivery, next mission wrap, original movement.');
