@@ -48,3 +48,28 @@ export function tickYard(s,dt,arrive=()=>{}){
     }
   }
 }
+
+
+// Delivery mode uses its own yard; creative builds are never reset by this mode.
+export const DELIVERY_TASKS=[
+  {destination:'8,4',cargo:'🍎',place:'🏡'},
+  {destination:'5,1',cargo:'📦',place:'🏠'},
+  {destination:'1,4',cargo:'🌾',place:'🏘️'}
+];
+export function createDelivery(index=0){
+  const task=DELIVERY_TASKS[((index%DELIVERY_TASKS.length)+DELIVERY_TASKS.length)%DELIVERY_TASKS.length];
+  const yard=createYard();
+  // A short alternate route makes changing junctions meaningful.
+  const branch=[[4,2],[4,1],[5,1],[6,1],[6,2]];
+  for(let i=1;i<branch.length;i++)connect(yard,branch[i-1],branch[i]);
+  yard.stations.set('5,1',0);yard.stations.set('1,4',2);
+  yard.trains[0].cargo=true;
+  return {yard,index,task,started:false,complete:false};
+}
+export function tickDelivery(m,dt,onDrop=()=>{}){
+  if(!m.started||m.complete)return;
+  tickYard(m.yard,dt,t=>{
+    if(t.from===m.task.destination){m.complete=true;t.cargo=false;onDrop(t);}
+    else t.cargo=true; // other stops are harmless: continue carrying the parcel
+  });
+}
