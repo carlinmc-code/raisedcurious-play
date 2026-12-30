@@ -1,4 +1,4 @@
-import {boot,Sound,settings,clamp} from '../assets/toy.js?v=9f1b324ba062';
+import {boot,Sound,settings,clamp} from '../assets/toy.js?v=a984c8151cc7';
 import {round,emoji,burst,particles} from '../assets/new-toys.js?v=1';
 import {createDig,brush,place,skeleton} from './model.js?v=1';
 let state=createDig(),W=0,H=0,dig={},museum={},tool='brush',drag=null,last=null,active=null,fx=[],celebrated=false;

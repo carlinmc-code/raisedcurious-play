@@ -1,4 +1,4 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=9f1b324ba062';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=a984c8151cc7';
 /* Place gadgets, press GO, watch a ball find its way through them. Nothing
    can fail: if the ball misses everything it just rolls off the bottom and
    you try again. Gadgets are one-tap, snapped to a coarse grid. */
