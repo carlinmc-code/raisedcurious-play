@@ -14,3 +14,6 @@ Play main base 3e337beafe2e8cf0c94c5c73ef2563abdc4b0141 (approved local diagnost
 ## Local command
 node --check game.js && node --check sw.js
 node tests/smoke.cjs (requires Playwright and installed Chromium)
+
+## Visual staging evidence
+Cloudflare preview commit 4ee350f8f45e03fab50383d485946396a4f52278 deployed successfully (preview only). Desktop browser: drag Donkey to matching target, tap Goat and slot, animal tap/pond navigation, water animal and observe care completion, tractor/trailer field load and barn delivery, plant/water/water/harvest, morning job completed, settings dialog. Browser logs showed extension errors but no app error in the inspected sample. Visual inspection found distorted sprites and disproportionate small animals; revised CSS preserves square sprite proportions and relative animal scale. Syntax checks pass; full automated suite, physical iPad/iPhone and offline validation remain pending due missing local Chromium executable. Audio is still ungenerated pending Fal credit approval.
