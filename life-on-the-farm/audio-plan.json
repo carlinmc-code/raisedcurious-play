@@ -1,0 +1,321 @@
+{
+  "status": "completed; 23 jobs; local assets and narration segmentation",
+  "estimatedUSD": 0.19792,
+  "keys": [
+    "cow",
+    "horse",
+    "pig",
+    "sheep",
+    "goat",
+    "hen",
+    "duck",
+    "donkey",
+    "turkey",
+    "rabbit",
+    "dog",
+    "cat",
+    "chick",
+    "tractor",
+    "horn",
+    "combine",
+    "trailer",
+    "water",
+    "door",
+    "harvest",
+    "brush",
+    "ambience",
+    "narration"
+  ],
+  "voiceLines": [
+    "Welcome to the farm! Choose something to play.",
+    "Put the animal in its matching shape.",
+    "Explore the farm. Touch an animal to hear it.",
+    "Choose food, water, or a brush. Help an animal.",
+    "Drive your tractor. Pick up supplies and bring them to the barn.",
+    "Plant a seed. Water it. Watch it grow.",
+    "Choose a farm job. One step at a time.",
+    "Cow.",
+    "Horse.",
+    "Pig.",
+    "Sheep.",
+    "Goat.",
+    "Hen.",
+    "Duck.",
+    "Donkey.",
+    "Turkey.",
+    "Rabbit.",
+    "Dog.",
+    "Cat.",
+    "Calf.",
+    "Foal.",
+    "Piglet.",
+    "Chick.",
+    "Tractor.",
+    "Combine harvester.",
+    "Trailer.",
+    "Watering can.",
+    "Barn.",
+    "Carrot.",
+    "Corn.",
+    "Pumpkin.",
+    "Apple.",
+    "All done!",
+    "Great match!"
+  ],
+  "requests": [
+    {
+      "index": 0,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "One natural dairy cow moo. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 1,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "One gentle horse whinny. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 2,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Two realistic pig oinks. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 3,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "A real sheep baa. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 4,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "One goat bleat. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 5,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "A hen clucking softly. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 6,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Two real duck quacks. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 7,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "A short gentle donkey bray. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 8,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "A turkey gobble. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 9,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Quiet rabbit sniffing and rustle, no invented voice. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 10,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "A friendly border collie single bark. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 11,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "A natural domestic cat meow. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 12,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "A baby chick peeping. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 13,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "A farm tractor diesel engine starting then idling gently. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 14,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Short farm tractor horn, gentle. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 15,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Combine harvester machinery turning over and running. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 16,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Farm trailer wheels rolling gently over packed dirt. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 17,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Water pouring into a trough. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 18,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Wooden barn door creaking open. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 19,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Vegetable pulled from soil with soft leafy rustle. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 20,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Soft grooming brush strokes on animal fur. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 3,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": false
+      }
+    },
+    {
+      "index": 21,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Peaceful farm ambience with breeze, distant birds and faint countryside sounds, no music. Isolated, realistic field recording, no speech or music, gentle volume.",
+        "duration_seconds": 12,
+        "prompt_influence": 0.65,
+        "output_format": "mp3_44100_64",
+        "loop": true
+      }
+    },
+    {
+      "index": 22,
+      "endpoint_id": "elevenlabs/tts/eleven-v4",
+      "input": {
+        "text": "Welcome to the farm! Choose something to play. \n\nPut the animal in its matching shape. \n\nExplore the farm. Touch an animal to hear it. \n\nChoose food, water, or a brush. Help an animal. \n\nDrive your tractor. Pick up supplies and bring them to the barn. \n\nPlant a seed. Water it. Watch it grow. \n\nChoose a farm job. One step at a time. \n\nCow. \n\nHorse. \n\nPig. \n\nSheep. \n\nGoat. \n\nHen. \n\nDuck. \n\nDonkey. \n\nTurkey. \n\nRabbit. \n\nDog. \n\nCat. \n\nCalf. \n\nFoal. \n\nPiglet. \n\nChick. \n\nTractor. \n\nCombine harvester. \n\nTrailer. \n\nWatering can. \n\nBarn. \n\nCarrot. \n\nCorn. \n\nPumpkin. \n\nApple. \n\nAll done! \n\nGreat match!",
+        "voice": "Rachel",
+        "stability": 0.65,
+        "language_code": "en",
+        "output_format": "mp3_44100_64",
+        "timestamps": true
+      }
+    }
+  ]
+}

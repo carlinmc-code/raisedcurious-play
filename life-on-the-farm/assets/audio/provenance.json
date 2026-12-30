@@ -1,0 +1,336 @@
+{
+  "provider": "fal",
+  "estimatedUSD": 0.19792,
+  "voiceModel": "elevenlabs/tts/eleven-v4",
+  "effectModel": "elevenlabs/sound-effects/v3",
+  "voices": {
+    "welcome": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Welcome to the farm! Choose something to play.",
+      "start": 0,
+      "end": 3.08,
+      "sha256": "9fe476cc55cfc5561d01b688462b4c8ea88d861f3404affe65694028c005df87"
+    },
+    "puzzle": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Put the animal in its matching shape.",
+      "start": 3.16,
+      "end": 5.56,
+      "sha256": "de24260e50580dbadf7ca468e3ccfdc3b5d0e1982cf73118c5217b570fec178f"
+    },
+    "explore": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Explore the farm. Touch an animal to hear it.",
+      "start": 5.64,
+      "end": 9.0,
+      "sha256": "c15b2c748468eee5882c559aaeec58a76a340bcc124f6506af05ca3a83fb2339"
+    },
+    "care": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Choose food, water, or a brush. Help an animal.",
+      "start": 9.08,
+      "end": 13.08,
+      "sha256": "8e9f392c3496016568c5c91867d56698d62b9e979daa36bfb77ed9166ec5f9f2"
+    },
+    "machines": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Drive your tractor. Pick up supplies and bring them to the barn.",
+      "start": 13.32,
+      "end": 17.32,
+      "sha256": "779a79501d7d04d80e2d9baa64a21cde3dab03ee3342484257f3686b6883f767"
+    },
+    "grow": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Plant a seed. Water it. Watch it grow.",
+      "start": 17.4,
+      "end": 20.92,
+      "sha256": "1c7a5d9b7beb80c4c6421b3c066adcb4acf572bad8849023e44993b54eb7e5e0"
+    },
+    "day": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Choose a farm job. One step at a time.",
+      "start": 21.0,
+      "end": 24.16,
+      "sha256": "76e1e586885a43c5be24320befe7b1489b131cb56fd6455f65b74ca1758b2cb1"
+    },
+    "cow": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Cow.",
+      "start": 24.28,
+      "end": 24.92,
+      "sha256": "860e530cb0c7bd160828dec87881dad5539a14bda767fd957118392efc552354"
+    },
+    "horse": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Horse.",
+      "start": 25.24,
+      "end": 26.2,
+      "sha256": "89878ae1c041b6daa3de5f53e513d68aa9fb6371a5df0d960d0b628256ca2391"
+    },
+    "pig": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Pig.",
+      "start": 26.28,
+      "end": 27.12,
+      "sha256": "432daf7aaae3252f9ab933509310ebe6851bd1f922151154d5980d1953f5486c"
+    },
+    "sheep": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Sheep.",
+      "start": 27.24,
+      "end": 28.04,
+      "sha256": "56c12a1c1b002ed93df3af21bf7549f2dfe2d5bd9de10f1aed261bc44119cca8"
+    },
+    "goat": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Goat.",
+      "start": 28.12,
+      "end": 28.76,
+      "sha256": "c4ac0a4b2f6c7b52bfcfd95582e3094640e3f954f57c15397dd7c849cb3f20ed"
+    },
+    "hen": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Hen.",
+      "start": 29.0,
+      "end": 29.64,
+      "sha256": "1af77acb81649c06cac1ac9782ddaa9ab9011679dc093b5f39833e9436e93100"
+    },
+    "duck": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Duck.",
+      "start": 29.96,
+      "end": 30.76,
+      "sha256": "603ae5d37a43d33b8dd46c6e85c200bae32feea0db827d5b0a9d2d4992ce39e3"
+    },
+    "donkey": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Donkey.",
+      "start": 30.84,
+      "end": 31.72,
+      "sha256": "9ee08e5ecd5e3385b711aaf48dd6cbff9bba50358ffd4ab3e4ebceea998ca3dc"
+    },
+    "turkey": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Turkey.",
+      "start": 31.8,
+      "end": 32.68,
+      "sha256": "cefacafb7abe58ddf2cafd88b3a9c2cac9dbbb881f9e3dc5af287894a79557e7"
+    },
+    "rabbit": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Rabbit.",
+      "start": 32.76,
+      "end": 33.48,
+      "sha256": "256c8513be3e27410f5fee94653ae23d023a06d3607d4869c92111efa6e3ddc2"
+    },
+    "dog": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Dog.",
+      "start": 33.72,
+      "end": 34.56,
+      "sha256": "472bcaa9b26bd3b074b5da364b8ed92170ca84540d073b369bdf2b4bfa63c421"
+    },
+    "cat": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Cat.",
+      "start": 34.6,
+      "end": 35.44,
+      "sha256": "10a6e0db6a7a1abb4094dac6489f1bae9a8d2cc512e1671be42db2c676417bdf"
+    },
+    "calf": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Calf.",
+      "start": 35.48,
+      "end": 36.4,
+      "sha256": "d0b56880e75ad026d039ec678d512a0ed6299295afac93f7ce9216153aa9d1cb"
+    },
+    "foal": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Foal.",
+      "start": 36.44,
+      "end": 37.28,
+      "sha256": "caf11086344f40ca94a89de4a6b84464bb934d9ddca6a3503ee2ef1940a15439"
+    },
+    "piglet": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Piglet.",
+      "start": 37.32,
+      "end": 38.24,
+      "sha256": "9f1a3c221b9a95eb38d4cb59413a40015707f637ca283cb0ea3ac9cec7857ede"
+    },
+    "chick": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Chick.",
+      "start": 38.28,
+      "end": 39.04,
+      "sha256": "23af50ada94a2ddf184b2c971ecc27ad0d1536a9e5d42ae9cca25fdd6d4132bd"
+    },
+    "tractor": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Tractor.",
+      "start": 39.08,
+      "end": 40.0,
+      "sha256": "74ebc5e68f8531f714453f705540c1b0ecf6c5389472c70f29674c9eb38e2341"
+    },
+    "combine": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Combine harvester.",
+      "start": 40.04,
+      "end": 41.52,
+      "sha256": "747238f1f3c4c356b1c16efebecf6fe5b5d4e85201151022fb265e8b6be283ee"
+    },
+    "trailer": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Trailer.",
+      "start": 41.56,
+      "end": 42.28,
+      "sha256": "fd7ad7f2db16855429203cbfe00d0438b9d9c69c2213c7c760f61e418089ccd9"
+    },
+    "watercan": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Watering can.",
+      "start": 42.52,
+      "end": 43.76,
+      "sha256": "c59f952063e6a875704b2cd9d2940aeb4351b1545dbb714d0aa2ca3aab262b7e"
+    },
+    "barn": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Barn.",
+      "start": 43.8,
+      "end": 44.64,
+      "sha256": "1889d5f3e00f9835ded8c160dd031202bdc9da184e193e718a52c51e6ec1e5de"
+    },
+    "carrot": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Carrot.",
+      "start": 44.68,
+      "end": 45.4,
+      "sha256": "ff69045ed3d8831a2afc813763e901a0c52893bac0c7aaad5b69f0a96b04c513"
+    },
+    "corn": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Corn.",
+      "start": 45.56,
+      "end": 46.4,
+      "sha256": "a17b47b37bae5a0c976fddefc90ff363dc814c8bb4a5f849b1a53698e825831f"
+    },
+    "pumpkin": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Pumpkin.",
+      "start": 46.44,
+      "end": 47.36,
+      "sha256": "9f382857ae920f53fb8358e0da7835ecf0423ac37ba8872a5c610c024fa6637e"
+    },
+    "apple": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Apple.",
+      "start": 47.4,
+      "end": 48.24,
+      "sha256": "c373e810b50f8aded19dcbd8c75c16715b31bf3656a52f98445dd640bddb3311"
+    },
+    "done": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "All done!",
+      "start": 48.28,
+      "end": 49.28,
+      "sha256": "7c43304eb56a1c0821666ed10667f5551826f07459f88229335626ed6884c887"
+    },
+    "match": {
+      "request_id": "01a2c8b9-e6d2-7d42-9ab4-48f9a610d850",
+      "text": "Great match!",
+      "start": 49.32,
+      "end": 50.68,
+      "sha256": "c23acf1c25230da08214087f39876a76af6c30e4605dc33bc699758bbc421c17"
+    }
+  },
+  "effects": {
+    "cow": {
+      "request_id": "01a2c8ba-0122-7453-9940-60abe4198c30",
+      "sha256": "4201f70650f03f0e881a99bd78224cf71bad3457617dc08cedbe6854efcf684c"
+    },
+    "horse": {
+      "request_id": "01a2c8ba-0163-7f71-9476-67e50fd0c37d",
+      "sha256": "4e4193e1615145e724c40162687d8e6c791f4d8a14927c69d2f20a757e9269a2"
+    },
+    "pig": {
+      "request_id": "01a2c8ba-010f-7cb2-8620-7043197e5056",
+      "sha256": "02f6923ae547faa43df148118873e4b9728e2b5f5223a09519a2b1b228de9aa4"
+    },
+    "sheep": {
+      "request_id": "01a2c8ba-01ac-7ac1-afea-ee6e0bb07f77",
+      "sha256": "83c9531056b88959bcebe18300d258cfa0a4378783d78f569cdc40518b8805b3"
+    },
+    "goat": {
+      "request_id": "01a2c8ba-029b-7fb1-a09c-3222bf5f0085",
+      "sha256": "286630072695063c6ab8beadd482858cf355e532a620402868d797625ac64ddd"
+    },
+    "hen": {
+      "request_id": "01a2c8ba-0112-7bf3-8517-cfdecc44f0e1",
+      "sha256": "0ee72e2f8a6bad023bfb27fee7b4096f76c8cb275605179f19e71e1f9dc256b6"
+    },
+    "duck": {
+      "request_id": "01a2c8ba-013a-7463-91c3-aa5ba45a01ae",
+      "sha256": "b6035b14bdb33630f1fa231919e2ec9efd29bb4f3c9cce83319818bf8799bff7"
+    },
+    "donkey": {
+      "request_id": "01a2c8ba-0123-7c40-98cb-eba46e42a15e",
+      "sha256": "6d303d9a8d2bd135843e083d23df696477dd0f3e92ae5080fe5134ef1e05236e"
+    },
+    "turkey": {
+      "request_id": "01a2c8ba-0312-7470-8b2a-52617c205f08",
+      "sha256": "779c5f5d00053bde05cd055ae165dc67894b6d20494433e2681ef013d0f41ef3"
+    },
+    "rabbit": {
+      "request_id": "01a2c8ba-036f-7431-87d7-47e8469bee2a",
+      "sha256": "98f7f0722cbb4d094c57f2a39a207e21efb4438875d40301e778e6bff3d03de1"
+    },
+    "dog": {
+      "request_id": "01a2c8ba-0380-7871-9159-3da63fea7047",
+      "sha256": "5a816a47d283f786b16cfdc55df66b8a88321821f706f8e642b86d7865bf6ac2"
+    },
+    "cat": {
+      "request_id": "01a2c8ba-035e-7c42-85b8-59be46b71648",
+      "sha256": "51de05f8d429f55c2aa92354a2854a12ab659cb88566203e0a643165ea0e1f41"
+    },
+    "chick": {
+      "request_id": "01a2c8ba-038d-7d00-8f61-f2c2906b9760",
+      "sha256": "ee9b07ffb74df7669f00d429e9a35a68291fa30a524eda0273150f341abf4d67"
+    },
+    "tractor": {
+      "request_id": "01a2c8ba-03ac-7060-89ac-4738b3246750",
+      "sha256": "e553ba801bca89f9eb4fb3834dd53a3a8ce018fbf44e0c5c852d389f4841f4b2"
+    },
+    "horn": {
+      "request_id": "01a2c8ba-03b3-7132-be64-95a2e32f36a0",
+      "sha256": "551f141a1edf805c7e3459107697e06b3bd3e9ecfcdc7dbd97b07679d4490327"
+    },
+    "combine": {
+      "request_id": "01a2c8ba-0444-7cf2-9d33-1fd22ea7fc0a",
+      "sha256": "e5c0f36129c2ef6935cb912da3d4c2293d4b46ca308723bf8e53954fd1f509af"
+    },
+    "trailer": {
+      "request_id": "01a2c8b9-e722-7f01-84e1-56e377d65f58",
+      "sha256": "efabe72db1bca7a20dd8dc27bca5dc4ac9979a8fad2cd7777b09b979ecbbef31"
+    },
+    "water": {
+      "request_id": "01a2c8b9-e6f8-77a2-91a9-e2ac5b209e4b",
+      "sha256": "1d5f672dd67b94fc1a4a98fe11be6cbc9136ab229ea7531168bba664f7118f26"
+    },
+    "door": {
+      "request_id": "01a2c8b9-e727-71a0-b058-8947a3cc8432",
+      "sha256": "533ea0d1381859013040189f5cbfbec187e623b05f45a64b31034c864b2757e0"
+    },
+    "harvest": {
+      "request_id": "01a2c8b9-e726-7cc1-842c-54c129545cfa",
+      "sha256": "5069abdde14bf123a49c45726093fc789a70df163ded2c5e3cc56e771753b6df"
+    },
+    "brush": {
+      "request_id": "01a2c8b9-e751-7ba3-a1c9-19e83cf06b5e",
+      "sha256": "6a6e15ff105ffc81f50b735d88cf6f83c2aec2f91ce4df2fa1d97ce1ea1a1f94"
+    },
+    "ambience": {
+      "request_id": "01a2c8b9-e6d3-7622-8b9e-7bfa83c5446e",
+      "sha256": "8ce6da37db1c3925673fbcd048f6d9a978acfb11194086597a3a14617243eb24"
+    }
+  }
+}

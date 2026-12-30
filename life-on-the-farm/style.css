@@ -12,3 +12,6 @@
 .world [data-animal="cat"],.world [data-animal="rabbit"],.world [data-animal="duck"],.world [data-animal="hen"],.world [data-animal="piglet"]{--w:7%!important}
 .world [data-animal="chick"]{--w:5%!important}
 @media(max-width:670px){.slot{aspect-ratio:1.25}.piece .sprite,.slot .sprite{width:min(100%,94px);height:auto;max-height:none}.world .animal{width:max(var(--w,13%),45px)}}
+
+/* First-run picture-only prompt; no motion needed to understand the target. */
+.piece.guide-piece,.slot.guide-slot{outline:3px dashed #cc8b26;outline-offset:3px}.piece.guide-piece::after{content:"☝";position:absolute;bottom:0;right:0;font-size:clamp(25px,4vw,40px);pointer-events:none}.piece.guide-piece{position:relative;animation:guidePulse 1.5s ease-in-out 3}@keyframes guidePulse{50%{outline-offset:7px}}.reduced .guide-piece{animation:none}@media(prefers-reduced-motion:reduce){.guide-piece{animation:none}}
