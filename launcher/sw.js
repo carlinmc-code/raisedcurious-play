@@ -1,4 +1,4 @@
-const CACHE='curious-club-shell-v1';
+const CACHE='curious-club-shell-v4';
 const SHELL=['/','/icon.png','/manifest.webmanifest','/api/games'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(SHELL.map(url=>c.add(url)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('curious-club-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

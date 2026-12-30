@@ -1,6 +1,6 @@
-const VERSION='1.0.0',CACHE_TTL=300;
+const VERSION='1.2.0-rc.1',CACHE_TTL=300;
 const ICON_URL='https://v3b.fal.media/files/b/0ab737b3/mHg8uhU19ZdMa8o_rDcLt.png';
-const HEADERS={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(self "https://wiggle-world.raisedcurious.com" "https://wiggle-world2.raisedcurious.com"), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://*.raisedcurious.com https://raisedcurious.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"};
+const HEADERS={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(self "https://wiggle-world.raisedcurious.com" "https://wiggle-world2.raisedcurious.com"), microphone=(), geolocation=(), accelerometer=(self "https://play.raisedcurious.com"), gyroscope=(self "https://play.raisedcurious.com")','Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://*.raisedcurious.com https://raisedcurious.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"};
 function json(value,cache='no-store'){return Response.json(value,{headers:{'Cache-Control':cache,'X-Content-Type-Options':'nosniff'}})}
 async function boundedText(response,limit){if(!response.ok)throw Error('Upstream '+response.status);let reader=response.body.getReader(),chunks=[],n=0;try{for(;;){let {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>limit)throw Error('Too large');chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}let bytes=new Uint8Array(n),i=0;for(let ch of chunks){bytes.set(ch,i);i+=ch.length}return new TextDecoder().decode(bytes)}
 async function getIcon(env){let existing=await env.DATA.get('icon:v1',{type:'arrayBuffer',cacheTtl:60});if(existing)return existing;let r=await fetch(ICON_URL,{redirect:'manual',headers:{Accept:'image/png'}});if(!r.ok||!r.headers.get('content-type')?.includes('image/png'))throw Error('Icon unavailable');let b=await r.arrayBuffer();if(b.byteLength<100||b.byteLength>5*1024*1024)throw Error('Icon invalid');try{await env.DATA.put('icon:v1',b)}catch{}return b}
@@ -35,3 +35,5 @@ export default {async fetch(request,env,ctx){
  if(path==='/'||path==='/index.html')return new Response(head?null:HTML,{headers:{...HEADERS,'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
  return new Response('Not found',{status:404});
 }};
+
+
