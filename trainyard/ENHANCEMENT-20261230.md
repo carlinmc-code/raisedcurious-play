@@ -1,0 +1,3 @@
+# Train Yard — Delivery mission candidate
+
+Base: 3e337beafe2e8cf0c94c5c73ef2563abdc4b0141. Three cargo destinations and a junction branch; free-play yard preserved in memory. Dedicated model tests passed in local workspace. **Not release-ready:** full repository checkout hit TLS certificate validation failure, no canonical offline manifest regenerated; run node scripts/precache.js, node scripts/checkversions.js, node tests/install.mjs, node tests/offline.mjs, node tests/train-delivery.mjs and browser/device checks. Do not merge before verification. No data collection, external assets or module change. Rollback: retain base commit. Version references bumped only on draft branch.
