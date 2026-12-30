@@ -172,6 +172,15 @@
       "url": "https://village.raisedcurious.com/",
       "category": "Christmas",
       "featured": true
+    },
+    {
+      "id": "life-on-the-farm",
+      "title": "Life on the Farm",
+      "icon": "🚜",
+      "description": "Match farm shapes, explore realistic farm animals, care for them, drive machines and grow crops.",
+      "url": "https://farm.raisedcurious.com/",
+      "category": "Animals",
+      "featured": true
     }
   ]
 }
