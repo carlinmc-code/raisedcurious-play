@@ -1,4 +1,4 @@
-import {boot,Sound,settings} from '../assets/toy.js?v=504a9b0d6d3a';
+import {boot,Sound,settings} from '../assets/toy.js?v=dc94b54ef402';
 import {round,emoji,burst,particles} from '../assets/new-toys.js?v=1';
 import {createTheater,addPuppet,movePuppet,moveLamp,project,KINDS} from './model.js?v=1';
 let theater=createTheater(),tool='cat',W=0,H=0,stage={},screen={},fx=[],drags=new Map(),clock=0;

@@ -1,4 +1,4 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=504a9b0d6d3a';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=dc94b54ef402';
 /* Ball Factory.
    A grid of machine parts you lay out yourself. Balls are real: they fall,
    land on a belt, get carried, run off the end, drop to whatever is below.
