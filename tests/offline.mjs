@@ -123,9 +123,9 @@ const VER = () => { const s = makeSW(); return s.sandbox.OFFLINE.version; };
   const cachedAnimals=await Promise.all(animals.map(u=>sw.fire('fetch',{request:{url:ORIGIN+u,method:'GET',mode:'cors'}})));
   ck('all 12 animal clips can be retrieved offline',cachedAnimals.every(e=>e._resolved?.headers?.get('content-type')==='audio/mpeg'));
   const samples=URLS().filter(u=>u.startsWith('/noises/sample-audio-v2/')&&u.endsWith('.mp3'));
-  ck('all 32 new soundboard samples are in the offline bundle',samples.length===32);
+  ck('all 32 existing soundboard and nine percussion samples are in the offline bundle',samples.length===41 && samples.filter(u=>/\/(?:wood-marimba|rainbow-xylophone|tube-chime)-v1-c[456]\.mp3$/.test(u)).length===9);
   const cachedSamples=await Promise.all(samples.map(u=>sw.fire('fetch',{request:{url:ORIGIN+u,method:'GET',mode:'cors'}})));
-  ck('all 32 new soundboard samples can be retrieved offline',cachedSamples.every(e=>e._resolved?.headers?.get('content-type')==='audio/mpeg'));
+  ck('all 41 soundboard samples can be retrieved offline',cachedSamples.every(e=>e._resolved?.headers?.get('content-type')==='audio/mpeg'));
   const u = await sw.fire('fetch', { request: { url: ORIGIN + '/nowhere/', method: 'GET', mode: 'navigate' } });
   ck('offline, an unknown page falls back to the hub', !!u._resolved);
 }

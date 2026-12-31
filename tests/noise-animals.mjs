@@ -48,4 +48,5 @@ run("Kit.pick('barn')");Sound.on=false;await run("animalSounds.play('cow')");che
 Sound.on=true;await run("animalSounds.play('cow')");sandbox.document.hidden=true;listeners.visibilitychange();check('backgrounding stops playback',stops.at(-1)==='cow');
 sandbox.document.hidden=false;
 const late=run("animalSounds.play('cat')");const last=run("animalSounds.play('dog')");await Promise.all([late,last]);check('rapid taps play only the latest pending call',starts.at(-1)==='dog'&&starts.length===14);
-check('other kits still present and unchanged in size',JSON.stringify(run('THEMES.map(t=>[t.id,t.pads.length])'))===JSON.stringify([['keys',12],['drums',12],['horn',12],['barn',12],['space',12],['bells',12]]));
+check('other kits still present and unchanged in size',JSON.stringify(run('THEMES.slice(0,6).map(t=>[t.id,t.pads.length])'))===JSON.stringify([['keys',12],['drums',12],['horn',12],['barn',12],['space',12],['bells',12]]));
+

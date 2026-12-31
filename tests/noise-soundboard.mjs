@@ -55,4 +55,29 @@ await run('boardSounds.play("space",SPACE[0],0)');sandbox.document.hidden=true;l
 // New engine instance: delay an uncached decode then change kits before it arrives.
 hold='snare';run('globalThis.probe=createPadSounds(Sound)');
 const late=run('probe.play("drums",DRUMS[1],1)');await tick();run('probe.stop()');release();check('late decode cannot play after a kit switch',await late===false);
-check('all five remaining kits retain twelve pads',run('THEMES.filter(t=>t.id!=="barn").every(t=>t.pads.length===12)'));
+check('all nine kits retain twelve pads',run('THEMES.length===9&&THEMES.every(t=>t.pads.length===12)'));
+hold=undefined;
+for(const id of ['rainbow-xylophone','wood-marimba','tube-chime']){
+ Kit.pick(id);await tick();
+ const pads=run('theme.pads');
+ check(id+' notes match the ordered pentatonic scale',pads.every((p,i)=>p.midi===[60,62,64,67,69,72,74,76,79,81,84,86][i]&&p.sample.startsWith(id+'-v1-')&&Math.abs(p.rate*run('Object.values(ANCHORS).flat().find(a=>a.sample==="'+p.sample+'").hz')-440*2**((p.midi-69)/12))<.001));
+ check(id+' is a responsive twelve-bar layout',run('cols===12&&rows===1&&cells.length===12'));
+ for(let i=0;i<12;i++){
+  const c=run('cellOf('+i+')');
+  listeners.pointerdown({clientX:c.cx,clientY:c.cy,pointerId:1});await tick();
+  check(id+' bar '+(i+1)+' plays its tuned local sample',starts.at(-1).id===pads[i].sample&&Math.abs(starts.at(-1).rate-pads[i].rate)<1e-9);
+ }
+ Kit.W=390;Kit.H=844;Kit.onResize();
+ check(id+' phone shows two rows of six',run('cols===6&&rows===2&&cellOf(11).w>=44&&padAt(gx+gw,gy)===-1&&padAt(gx,gy+gh)===-1'));
+ Kit.W=1024;Kit.H=768;Kit.onResize();
+ const from=run('cellOf(0)'),to=run('cellOf(3)');
+ Kit.pointers.set(17,{x:from.cx,y:from.cy});
+ listeners.pointerdown({clientX:from.cx,clientY:from.cy,pointerId:17});await tick();
+ const before=starts.length;
+ listeners.pointermove({clientX:to.cx,clientY:to.cy,pointerId:17});await tick();
+ check(id+' fast sweep triggers three intervening bars',starts.length===before+3);
+ Kit.pointers.clear();
+}
+check('all nine percussion anchors decoded',new Set(decoded.filter(id=>id.includes('-v1-c'))).size===9);
+
+

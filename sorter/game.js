@@ -1,4 +1,4 @@
-import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=dc94b54ef402';
+import { boot, Sound, settings, rand, pick, clamp } from '../assets/toy.js?v=8c2230720a5f';
 /* Drag a ball into the matching bin. A match is celebrated; a mismatch just
    floats gently home. Nothing is ever lost and there is no timer, so a two
    year old can sit in it. Refills itself forever. */

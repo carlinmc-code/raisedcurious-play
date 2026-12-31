@@ -5,11 +5,22 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Noise Maker</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/kit.css?v=dc94b54ef402">
+<link rel="stylesheet" href="../shared/kit.css?v=8c2230720a5f">
+<style>
+/* Keep every instrument visible on a small phone without reducing the play area unnecessarily. */
+.kit-tray {gap:6px;padding:7px 9px;max-width:98vw}
+.kit-tool {width:52px;height:52px;font-size:27px;flex-shrink:0}
+@media(max-width:580px){.kit-tray{display:grid;grid-template-columns:repeat(5, minmax(44px, 1fr));border-radius:20px;bottom:8px;overflow:visible}.kit-tool{width:46px;height:46px;font-size:24px}}
+@media(max-height:480px) and (min-width:581px){.kit-tray{bottom:6px}.kit-tool{height:46px;width:46px}.kit-title{top:14px}.kit-home{top:8px}}
+.instrument-note {position:fixed;z-index:19;pointer-events:none;opacity:0;border:0;background:transparent}
+.instrument-note:focus-visible{opacity:1;outline:3px solid white;outline-offset:-3px;border-radius:12px}
+.mini-bars {display:flex;align-items:center;gap:2px;width:32px;height:28px;pointer-events:none}
+.mini-bars span {width:6px;border-radius:3px;background:var(--bar);height:var(--length);box-shadow:inset 1px 0 1px #fff6}
+</style>
 </head>
 <body>
 <canvas id="stage"></canvas>
-<script src="../shared/kit.js?v=dc94b54ef402"></script>
+<script src="../shared/kit.js?v=8c2230720a5f"></script>
 <script src="animal-sounds-v1.js"></script>
 <script src="soundboard-audio-v2.js"></script>
 <script>
@@ -20,6 +31,7 @@
 Kit.init('🥁', 'Noise Maker');
     Kit.guide([{type:'tap',x:.30,y:.50},{type:'tap',x:.62,y:.50}]);
 const ctx = Kit.ctx;
+const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 
 const later = (ms, fn) => ms ? setTimeout(fn, ms) : fn();
 const PENT = [60,62,64,67,69,72,74,76,79,81,84,86]; // C pentatonic
@@ -28,7 +40,8 @@ const hz = midi => 440 * 2 ** ((midi - 69) / 12);
 const ANCHORS = {
   piano: [{sample:'piano-c4',midi:60,hz:261.49},{sample:'piano-c5',midi:72,hz:522.92},{sample:'piano-c6',midi:84,hz:1042.15}],
   sax: [{sample:'sax-c4',midi:60,hz:261.71},{sample:'sax-c5',midi:72,hz:523.49}],
-  bell: [{sample:'bell-c4',midi:60,hz:261.66},{sample:'bell-c5',midi:72,hz:523.38},{sample:'bell-c6',midi:84,hz:1045.66}]
+  bell: [{sample:'bell-c4',midi:60,hz:261.66},{sample:'bell-c5',midi:72,hz:523.38},{sample:'bell-c6',midi:84,hz:1045.66}],
+  ...Object.fromEntries(['wood-marimba','rainbow-xylophone','tube-chime'].map(family => [family,[60,72,84].map((midi,i)=>({sample:family+'-v1-c'+(4+i),midi,hz:hz(midi)}))]))
 };
 function tuned(midi, family, icon, hue) {
   const anchor = ANCHORS[family].reduce((a,b) => Math.abs(b.midi-midi)<Math.abs(a.midi-midi)?b:a);
@@ -37,6 +50,7 @@ function tuned(midi, family, icon, hue) {
 const keysPad = (m,i) => tuned(m,'piano','🎵',210+i*9);
 const hornPad = (m,i) => tuned(m,'sax','🎷',18+i*5);
 const bellPad = (m,i) => tuned(m,'bell','🔔',44+i*4);
+const percussionPad = (family, m, i) => tuned(m, family, '🎵', (i * 29 + 5) % 360);
 const fx = (i,h,sample) => ({i,h,sample});
 const DRUMS = [
   fx('🥁',8,'kick'),fx('🪘',28,'snare'),fx('✨',190,'hat-closed'),
@@ -79,7 +93,10 @@ const THEMES = [
   { id: 'horn',  icon: '🎷', pads: BLUES.map(hornPad) },
   { id: 'barn',  icon: '🐄', pads: BARN },
   { id: 'space', icon: '🚀', pads: SPACE },
-  { id: 'bells', icon: '🔔', pads: PENT.map(bellPad) }
+  { id: 'bells', icon: '🔔', pads: PENT.map(bellPad) },
+  { id: 'rainbow-xylophone', icon: '🎵', label:'Rainbow xylophone', bar:'rainbow', pads:PENT.map((m,i)=>percussionPad('rainbow-xylophone',m,i)) },
+  { id: 'wood-marimba', icon: '🪵', label:'Wooden marimba', bar:'wood', pads:PENT.map((m,i)=>percussionPad('wood-marimba',m,i)) },
+  { id: 'tube-chime', icon: '🎐', label:'Tubular chimes', bar:'metal', pads:PENT.map((m,i)=>percussionPad('tube-chime',m,i)) }
 ];
 let theme = THEMES[0];
 boardSounds.preload(THEMES.flatMap(t => t.pads));
@@ -91,9 +108,9 @@ function hit(k){
   if (pad.animal) animalSounds.play(pad.animal);
   else boardSounds.play(theme.id, pad, k);
   const c = cellOf(k);
-  cells[k].flash = 1; cells[k].squash = 1;
-  rings.push({ x: c.cx, y: c.cy, r: Math.min(c.w, c.h) * 0.22, life: 0.55, age: 0, h: pad.h });
-  for (let i = 0; i < 7; i++){
+  cells[k].flash = 1; cells[k].squash = theme.bar && reducedMotion?.matches ? 0 : 1;
+  if(!theme.bar || !reducedMotion?.matches) rings.push({ x: c.cx, y: c.cy, r: Math.min(c.w, c.h) * 0.22, life: 0.55, age: 0, h: pad.h });
+  for (let i = 0; i < (theme.bar ? 0 : 7); i++){
     const a = rand(0, 6.28), sp = rand(60, 210);
     bits.push({ x: c.cx, y: c.cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60,
                 life: rand(0.5, 1.0), age: 0, h: pad.h, ico: pad.i });
@@ -102,16 +119,32 @@ function hit(k){
 
 /* ---------- grid ---------- */
 let cols = 3, rows = 4, gx = 0, gy = 0, gw = 0, gh = 0;
-let cells = [], rings = [], bits = [];
+let cells = [], rings = [], bits = [], noteButtons = [];
+const noteNames = ['C','C sharp','D','D sharp','E','F','F sharp','G','G sharp','A','A sharp','B'];
 function layout(){
   const wide = Kit.W > Kit.H;
   cols = wide ? 4 : 3; rows = wide ? 3 : 4;
-  const top = 96, bottom = 96, pad = 12;
+  if(theme.bar){ cols = Kit.W >= 700 ? 12 : 6; rows = 12 / cols; }
+  const top = Kit.H <= 480 ? 76 : 96, bottom = Kit.W <= 580 ? 124 : 82, pad = 12;
   gx = pad; gy = top; gw = Kit.W - pad * 2; gh = Kit.H - top - bottom;
   cells = [];
   for (let k = 0; k < cols * rows; k++){
     const c = cellOf(k);
     cells.push({ flash: 0, squash: 0, wob: rand(0, 6.28), cx: c.cx, cy: c.cy });
+  }
+  // Canvas remains the direct multitouch surface. Separate focus targets provide
+  // keyboard and screen-reader activation for the newly introduced notes.
+  for(const b of noteButtons) b.remove();
+  noteButtons=[];
+  if(theme.bar && typeof document.createElement==='function'){
+    for(let k=0;k<theme.pads.length;k++){
+      const c=cellOf(k), b=document.createElement('button'), p=theme.pads[k];
+      b.className='instrument-note';
+      b.setAttribute('aria-label',theme.label+' '+noteNames[p.midi%12]+(Math.floor(p.midi/12)-1));
+      Object.assign(b.style,{left:c.x+'px',top:c.y+'px',width:c.w+'px',height:c.h+'px'});
+      b.addEventListener('click',()=>hit(k));
+      document.body.appendChild(b);noteButtons.push(b);
+    }
   }
 }
 function cellOf(k){
@@ -120,7 +153,7 @@ function cellOf(k){
   return { x: gx + cx0 * w, y: gy + cy0 * h, w, h, cx: gx + cx0 * w + w / 2, cy: gy + cy0 * h + h / 2 };
 }
 function padAt(x, y){
-  if (x < gx || x > gx + gw || y < gy || y > gy + gh) return -1;
+  if (x < gx || x >= gx + gw || y < gy || y >= gy + gh) return -1;
   const k = Math.floor((y - gy) / (gh / rows)) * cols + Math.floor((x - gx) / (gw / cols));
   return k >= 0 && k < cols * rows ? k : -1;
 }
@@ -134,6 +167,18 @@ Kit.canvas.addEventListener('pointerdown', e => {
   at.set(e.pointerId,k);
   if(k>=0)hit(k);
 });
+Kit.canvas.addEventListener('pointermove', e => {
+  if(!theme.bar || !Kit.pointers.has(e.pointerId))return;
+  const previous=at.get(e.pointerId), k=padAt(e.clientX,e.clientY);
+  if(previous===k)return;
+  at.set(e.pointerId,k);
+  if(k<0)return;
+  // Fast sweeps across a row strike the intervening bars, even between frames.
+  if(previous>=0 && Math.floor(previous/cols)===Math.floor(k/cols)){
+    const step=k>previous?1:-1;
+    for(let n=previous+step;;n+=step){hit(n);if(n===k)break;}
+  }else hit(k);
+});
 function pointers(){
   for (const [id, p] of Kit.pointers){
     const k = padAt(p.x, p.y);
@@ -146,6 +191,41 @@ function pointers(){
   Kit.taps.length = 0;
 }
 
+/* ---------- tuned percussion instrument drawing ---------- */
+function barColors(kind, pad, flash=0){
+  if(kind==='wood')return ['#d7ab75','#956238','#634124'];
+  if(kind==='metal')return ['#f6fafb','#a8bcc6','#55737e'];
+  return ['hsl('+pad.h+' 86% 69%)','hsl('+pad.h+' 76% 49%)','hsl('+pad.h+' 72% 31%)'];
+}
+function drawBar(k,c,pad,cell){
+  const metal=theme.bar==='metal';
+  const length=1-k*.038;
+  const margin=Math.max(3,c.w*.12), w=c.w-margin*2, h=Math.max(28,(c.h-18)*length);
+  const x=c.cx-w/2,y=c.cy-h/2;
+  ctx.save();
+  const squash=1-cell.squash*.025;
+  ctx.translate(c.cx,c.cy);ctx.scale(squash,squash);ctx.translate(-c.cx,-c.cy);
+  const colors=barColors(theme.bar,pad);
+  const g=ctx.createLinearGradient(x,y,x+w,y);
+  g.addColorStop(0,colors[2]);g.addColorStop(.27,colors[0]);g.addColorStop(.68,colors[1]);g.addColorStop(1,colors[2]);
+  const round=Math.min(w*.28,12);
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,round):ctx.rect(x,y,w,h);
+  ctx.fillStyle=g;ctx.fill();
+  ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.35)';ctx.stroke();
+  if(theme.bar==='wood'){
+    ctx.save();ctx.clip();ctx.strokeStyle='rgba(75,39,14,.22)';ctx.lineWidth=1.3;
+    for(let i=1;i<=3;i++){ctx.beginPath();ctx.moveTo(x+w*i/4,y+6);ctx.bezierCurveTo(x+w*i/4+4,y+h*.4,x+w*i/4-4,y+h*.65,x+w*i/4,y+h-6);ctx.stroke();}
+    ctx.restore();
+  }
+  if(metal){
+    ctx.beginPath();ctx.ellipse(c.cx,y+7,w*.34,Math.min(6,w*.12),0,0,Math.PI*2);ctx.fillStyle='#40555e';ctx.fill();
+    ctx.strokeStyle='#e2e9eb';ctx.lineWidth=2;ctx.stroke();
+  }else{
+    for(const py of [y+h*.14,y+h*.86]){ctx.beginPath();ctx.arc(c.cx,py,Math.min(3,w*.08),0,Math.PI*2);ctx.fillStyle='#594634';ctx.fill();}
+  }
+  if(cell.flash>.01){ctx.globalAlpha=cell.flash*.52;ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,round):ctx.rect(x,y,w,h);ctx.fill();}
+  ctx.restore();
+}
 /* ---------- frame ---------- */
 Kit.onResize = layout;
 layout();
@@ -171,6 +251,7 @@ Kit.loop(dt => {
   for (let k = 0; k < cells.length; k++){
     const cell = cells[k], c = cellOf(k), pad = theme.pads[k];
     if (!pad) continue;
+    if(theme.bar){drawBar(k,c,pad,cell);continue;}
     const m = Math.min(c.w, c.h) * 0.06;
     const x = c.x + m, y = c.y + m, w = c.w - m * 2, h = c.h - m * 2;
     const lift = cell.squash * 0.05;
@@ -206,14 +287,26 @@ Kit.loop(dt => {
 });
 
 /* ---------- kit picker ---------- */
-Kit.tray(THEMES.map(t => ({ id: t.id, icon: t.icon })), id => {
+const tray = Kit.tray(THEMES.map(t => ({ id: t.id, icon: t.icon })), id => {
   stopSounds();
   theme = THEMES.find(t => t.id === id) || THEMES[0];
+  rings=[];bits=[];at.clear();layout();
+  for(const b of tray?.querySelectorAll('button')||[])b.setAttribute('aria-pressed',String(b.title===theme.id));
   if(theme.id==='barn')animalSounds.warm();
   else boardSounds.warm(theme.pads);
   for (let k = 0; k < cells.length; k++) later(k * 22, () => { if (cells[k]) cells[k].flash = 0.7; });
   Sound.tone(700, 0.1, 'sine', 0.05, 250);
 }, 'keys');
+if(tray){
+  for(const [i,b] of [...tray.querySelectorAll('button')].entries()){
+    const t=THEMES[i];b.setAttribute('aria-label',t.label||({keys:'Piano',drums:'Drums',horn:'Saxophone',barn:'Farm animals',space:'Space sounds',bells:'Bells'})[t.id]);
+    b.setAttribute('aria-pressed',String(t.id==='keys'));
+    if(!t.bar)continue;
+    const mini=document.createElement('span');mini.className='mini-bars';mini.setAttribute('aria-hidden','true');
+    for(let n=0;n<5;n++){const bar=document.createElement('span');bar.style.setProperty('--bar',barColors(t.bar,{h:n*58+5})[1]);bar.style.setProperty('--length',(100-n*13)+'%');mini.appendChild(bar);}
+    b.replaceChildren(mini);
+  }
+}
 </script>
 </body>
 </html>

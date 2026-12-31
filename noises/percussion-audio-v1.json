@@ -1,0 +1,74 @@
+[
+  {
+    "file": "wood-marimba-v1-c4.mp3",
+    "midi": 60,
+    "frequency": 261.6255653005986,
+    "sha256": "4ab155abeccffdd980763fe96c512e9d6c3e4de0c36b5be0979e0d32afdef58b",
+    "bytes": 11327,
+    "source": "original modal percussion synthesis"
+  },
+  {
+    "file": "wood-marimba-v1-c5.mp3",
+    "midi": 72,
+    "frequency": 523.2511306011972,
+    "sha256": "042879350978d426c02f572da68c66c19213d4157e71639cb8f2ff5bd4cb7e99",
+    "bytes": 11327,
+    "source": "original modal percussion synthesis"
+  },
+  {
+    "file": "wood-marimba-v1-c6.mp3",
+    "midi": 84,
+    "frequency": 1046.5022612023945,
+    "sha256": "bdb3599a97fdcb80a535bfd9989c86bdcb3d72481d9c6716d07061fda3c3af28",
+    "bytes": 11327,
+    "source": "original modal percussion synthesis"
+  },
+  {
+    "file": "rainbow-xylophone-v1-c4.mp3",
+    "midi": 60,
+    "frequency": 261.6255653005986,
+    "sha256": "82e4251bb40015fff515edb403aaa73006317fcc0aaf4ba7a74fa9269e93c56d",
+    "bytes": 7357,
+    "source": "original modal percussion synthesis"
+  },
+  {
+    "file": "rainbow-xylophone-v1-c5.mp3",
+    "midi": 72,
+    "frequency": 523.2511306011972,
+    "sha256": "52529bcdde1c4eaf4d2899d75c5a852c405b0de3dfa14edc4adc09ba4f6872f5",
+    "bytes": 7357,
+    "source": "original modal percussion synthesis"
+  },
+  {
+    "file": "rainbow-xylophone-v1-c6.mp3",
+    "midi": 84,
+    "frequency": 1046.5022612023945,
+    "sha256": "de0840af5c9b602d5211a0b7892369f44910d41e8796a41ae7516c2e51e5c1d5",
+    "bytes": 7357,
+    "source": "original modal percussion synthesis"
+  },
+  {
+    "file": "tube-chime-v1-c4.mp3",
+    "midi": 60,
+    "frequency": 261.6255653005986,
+    "sha256": "acaa4d71d17e1a3c2b5559d7615927f915a9d8bf297379722e38896d3f1957d1",
+    "bytes": 19687,
+    "source": "original modal percussion synthesis"
+  },
+  {
+    "file": "tube-chime-v1-c5.mp3",
+    "midi": 72,
+    "frequency": 523.2511306011972,
+    "sha256": "aae339f2be66320c56562442851d7dbf20c6493cdbb5319690d3d9afe46bd1fa",
+    "bytes": 19687,
+    "source": "original modal percussion synthesis"
+  },
+  {
+    "file": "tube-chime-v1-c6.mp3",
+    "midi": 84,
+    "frequency": 1046.5022612023945,
+    "sha256": "2b0e0879b3c1a154d7d5b72ff46532462c1dd47be80b2524a6e7236482388900",
+    "bytes": 19687,
+    "source": "original modal percussion synthesis"
+  }
+]
