@@ -1,6 +1,5 @@
-# Life on the Farm 2.2 — executive overview
-**Objective:** Independent, picture-led selection of multiple saved farms for pre-readers.
-**Delivered:** My Farms gallery with visual thumbnails of each scene, large plus tile and one-tap editing. Up to 50 independent local farms (15 items each); explicit and automatic saves. Existing single-farm layout is migrated intact, without erasing the rollback snapshot. All 12 activities and 65 audio assets retained.
-**Privacy:** Local browser gallery only; no login, cloud sync, personal identifiers, telemetry or data changes. Storage is browser-specific and clearing site data removes it. No whole-farm deletion or automatic eviction; capacity is protected.
-**Engineering:** Additive validated version 2 schema; malformed data protected; denied writes and detected cross-tab save conflicts report Not saved. New offline cache version. No shared module changes.
-**Release gate:** Exact preview browser regression, migration, thumbnails, isolation, reload and offline edits, capacity, invalid/blocked storage and conflict handling, live launcher verification. Real iPad/installed-PWA checks remain owner acceptance. Rollback to 6994a4ead3ba89c4a289ac7c804f446e04c29b7a; both local keys retained. 
+# Life on the Farm 2.3 — executive overview
+**Objective:** Give children a simple visual way to remove a single farm without accidental permanent loss.
+**Delivered:** Individual trash controls beside each farm, selected thumbnail confirmation, primary Keep and separate Remove, immediate Undo and a recoverable Removed Farms gallery. Only the selected layout is removed; active capacity is freed and restoration is possible offline. Existing farms, 12 modes and 65 local audio assets retained.
+**Privacy and safety:** Local creative data only, no tracking, account, cloud or Family Progress data. Recoverable removal, no permanent deletion or automatic purge. Additive schema 3; legacy snapshots retained for rollback; validation and an atomic write prevent partial removal. Failed/conflicting writes preserve current layout.
+**Release gate:** Migration, safe confirmation/cancel/Escape, restore/undo, independent saves, capacity and failure recovery, full game/offline/browser regression, live launcher. Physical iPad/installed-PWA acceptance pending. Rollback to 8328b2389b58c986915525d151cdddbbe468cc9c.

@@ -47,3 +47,21 @@
 @media(max-width:670px){.farm-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0}.farm-card{padding:5px;gap:4px;border-radius:12px}.farm-card-caption{font-size:12px}.farm-preview{aspect-ratio:1.35}}
 .farm-card-icons{display:flex;align-items:center;gap:4px;min-height:32px;justify-content:center}
 .farm-card-icons .sprite{width:min(18%,42px);aspect-ratio:1}
+
+/* Farm removal is a separate target, never nested inside the big play button. */
+.farm-card-wrap{display:flex;flex-direction:column;min-width:0;gap:5px;padding:0 0 4px}
+.farm-card-wrap .farm-card{width:100%;flex:1}
+.farm-delete{align-self:flex-end;display:grid;place-items:center;min-width:48px;min-height:44px;background:#fff9f1;color:#815943;font-size:20px;border:1px solid #ded1c2;padding:5px 12px}
+.farm-delete:disabled,.farm-restore:disabled{opacity:.5;cursor:default}
+#farm-delete-dialog{width:min(92vw,440px);text-align:center;padding:clamp(16px,3vw,24px)}
+#farm-delete-dialog h2{margin:0 0 12px}
+#farm-delete-preview .farm-preview{aspect-ratio:1.65}
+#farm-delete-dialog p{font-size:14px;color:#62745b}
+.farm-delete-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.farm-delete-choices button{display:grid;place-items:center;gap:3px;font-size:17px;min-height:82px;border:2px solid transparent}
+.farm-delete-choices button span{font-size:32px;line-height:1}
+#farm-keep{background:#315d42;color:white}
+#farm-confirm-remove{background:#f8e3dc;color:#8c3f32;border-color:#dbb6a7}
+.farm-undo{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#edf5e2;border-radius:13px;padding:8px 12px;margin-bottom:10px}
+.farm-undo button{background:#315d42;color:#fff}
+.farm-recovery .farm-restore{background:#f8faf3}
