@@ -3,8 +3,8 @@ const animals=['cow','horse','pig','sheep','goat','hen','duck','donkey','turkey'
 const equipment=['tractor','combine','trailer','watercan','barn','hay','carrot','corn','pumpkin'];
 const names={apple:'Apple',watercan:'Watering can',combine:'Combine harvester',hay:'Hay bale',...Object.fromEntries([...animals,...equipment].filter(id=>!['watercan','combine','hay'].includes(id)).map(id=>[id,id[0].toUpperCase()+id.slice(1)]))};
 const assetSounds={watercan:'water',barn:'door',hay:'harvest',carrot:'harvest',corn:'harvest',pumpkin:'harvest'};
-const primary=[['puzzle','🧩','Puzzle'],['explore','🏡','Explore'],['hunt','📷','Photo Hunt'],['feed','🥕','Feed Animals'],['sounds','👂','Animal Sounds']];
-const moreModes=[['babies','🐣','Find My Baby'],['eggs','🥚','Collect Eggs'],['build','🚜','My Farms']];
+const primary=[['puzzle','🧩','Puzzle'],['build','🚜','My Farms'],['explore','🏡','Explore'],['hunt','📷','Photo Hunt'],['sounds','👂','Animal Sounds']];
+const moreModes=[['feed','🥕','Feed Animals'],['babies','🐣','Find My Baby'],['eggs','🥚','Collect Eggs']];
 const originalModes=[['care','🪮','Animal Care'],['machines','🚜','Machines'],['grow','🌱','Grow'],['day','☀️','Farm Day']];
 const modes=[...primary,...moreModes,...originalModes];
 const narration=Object.fromEntries(modes.map(([id])=>[id,id]));

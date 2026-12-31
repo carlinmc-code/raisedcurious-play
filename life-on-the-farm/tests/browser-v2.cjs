@@ -5,8 +5,13 @@ module.exports=async function verifyFarm({page,browser,url}){
  await p.addInitScript(()=>{if(!sessionStorage.getItem('rc.test.seeded')){const items=[{id:'cow',x:35,y:52,key:7},{id:'barn',x:67,y:65,key:8}];localStorage.setItem('rc.farm.builder.v1',JSON.stringify({version:1,items}));localStorage.setItem('rc.farm.gallery.v2',JSON.stringify({version:2,farms:[{id:1,items}]}));sessionStorage.setItem('rc.test.seeded','yes')}window.__farmPlayed=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__farmPlayed.push(this.src);return play.apply(this,arguments)}});
  await p.setViewportSize({width:1024,height:768});await p.goto(url);await p.waitForSelector('.piece');
  const click=async s=>p.locator(s).first().click();const count=s=>p.locator(s).count();
- const go=async id=>{if(!['puzzle','explore','hunt','feed','sounds','more'].includes(id)){await click('#tabs [data-mode=more]');if(['care','machines','grow','day'].includes(id))await click('.classic summary');await click('#game [data-mode='+id+']')}else await click('#tabs [data-mode='+id+']')};
+ const go=async id=>{if(!['puzzle','build','explore','hunt','sounds','more'].includes(id)){await click('#tabs [data-mode=more]');if(['care','machines','grow','day'].includes(id))await click('.classic summary');await click('#game [data-mode='+id+']')}else await click('#tabs [data-mode='+id+']')};
  assert(await count('#tabs button')===6,'five primary plus More');
+ assert((await p.locator('#tabs button').evaluateAll(els=>els.map(el=>el.dataset.mode))).join(',')==='puzzle,build,explore,hunt,sounds,more','exact menu order');
+ await go('more');assert((await p.locator('#game .activity-grid').first().locator('button').evaluateAll(els=>els.map(el=>el.dataset.mode))).join(',')==='feed,babies,eggs','Feed is in More, no duplicate My Farms');
+ await go('feed');assert(await p.locator('#tabs [data-mode=more]').getAttribute('aria-pressed')==='true','More active while feeding');
+ await go('build');assert(await p.locator('#tabs [data-mode=build]').getAttribute('aria-pressed')==='true','My Farms active in primary menu');
+ await go('puzzle');
  const snapshot=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('rc.farm.gallery.v3')));
  const findFarm=async id=>(await snapshot()).farms.find(f=>f.id===id);
  const openFarm=async id=>click('[data-open-farm="'+id+'"]');
