@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const h=readFileSync(new URL('shell.html',import.meta.url),'utf8');
+const fn=h.slice(h.indexOf('function startGame('),h.indexOf('function showHome(')).trim();
+const e=[],ctx={state:{recent:['other']},currentGame:null,window:{scrollY:0},homeScroll:0,tone(){},save(){e.push(['save',[...ctx.state.recent]])},location:{hash:'',assign:u=>e.push(['assign',u]),replace:u=>e.push(['replace',u])},$:()=>({hidden:false,focus(){}}),document:{body:{style:{}}},mountGame:g=>e.push(['frame',g.id]),history:{pushState:()=>e.push(['history'])}};
+vm.createContext(ctx);vm.runInContext(fn,ctx);
+const tilt={id:'play-tilt',url:'https://play.raisedcurious.com/tilt/'};
+ctx.startGame(tilt);assert.deepEqual(e[1],['assign','https://play.raisedcurious.com/tilt/#launcher']);assert(!e.some(x=>x[0]==='frame'));
+e.length=0;ctx.startGame(tilt,{fromHistory:true});assert.equal(e[1][0],'replace');
+e.length=0;ctx.startGame({id:'play-other',url:'https://play.raisedcurious.com/other/'});assert.deepEqual(e[1],['frame','play-other']);assert.equal(e[2][0],'history');
+e.length=0;ctx.startGame({id:'play-tilt',url:'https://different.example/'});assert.equal(e[1][0],'frame');
+console.log('PASS: direct tilt alone, back history, other game iframe, strict URL');

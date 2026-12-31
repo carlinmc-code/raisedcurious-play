@@ -1,4 +1,4 @@
-const VERSION='1.2.0-rc.1',CACHE_TTL=300;
+const VERSION='1.2.1-rc.1',CACHE_TTL=300;
 const ICON_URL='https://v3b.fal.media/files/b/0ab737b3/mHg8uhU19ZdMa8o_rDcLt.png';
 const HEADERS={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(self "https://wiggle-world.raisedcurious.com" "https://wiggle-world2.raisedcurious.com"), microphone=(), geolocation=(), accelerometer=(self "https://play.raisedcurious.com"), gyroscope=(self "https://play.raisedcurious.com")','Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://*.raisedcurious.com https://raisedcurious.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"};
 function json(value,cache='no-store'){return Response.json(value,{headers:{'Cache-Control':cache,'X-Content-Type-Options':'nosniff'}})}
