@@ -65,3 +65,8 @@
 .farm-undo{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#edf5e2;border-radius:13px;padding:8px 12px;margin-bottom:10px}
 .farm-undo button{background:#315d42;color:#fff}
 .farm-recovery .farm-restore{background:#f8faf3}
+
+/* Object-only touch capture: swipe the surrounding page normally, drag a placed sprite directly. */
+.build-world .build-item{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;transition:none}
+.build-world .build-item.build-dragging{cursor:grabbing;z-index:8;filter:drop-shadow(0 4px 5px #243b2c70)}
+.build-world.build-removing .build-item{cursor:pointer;touch-action:manipulation}

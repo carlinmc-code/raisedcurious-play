@@ -1,5 +1,5 @@
-# Life on the Farm 2.3 — executive overview
-**Objective:** Give children a simple visual way to remove a single farm without accidental permanent loss.
-**Delivered:** Individual trash controls beside each farm, selected thumbnail confirmation, primary Keep and separate Remove, immediate Undo and a recoverable Removed Farms gallery. Only the selected layout is removed; active capacity is freed and restoration is possible offline. Existing farms, 12 modes and 65 local audio assets retained.
-**Privacy and safety:** Local creative data only, no tracking, account, cloud or Family Progress data. Recoverable removal, no permanent deletion or automatic purge. Additive schema 3; legacy snapshots retained for rollback; validation and an atomic write prevent partial removal. Failed/conflicting writes preserve current layout.
-**Release gate:** Migration, safe confirmation/cancel/Escape, restore/undo, independent saves, capacity and failure recovery, full game/offline/browser regression, live launcher. Physical iPad/installed-PWA acceptance pending. Rollback to 8328b2389b58c986915525d151cdddbbe468cc9c.
+# Life on the Farm 2.4 — executive overview
+**Objective:** Allow a child to rearrange their existing farm without deleting and replacing objects.
+**Delivered:** Direct drag for placed animals, machines and crops; tap-to-hear unchanged. Pointer capture, gesture threshold, visible dragging, bounds and overlap protection, cancellation; keyboard arrows and undo-last-move. Existing gallery and local same-schema saving retained, including offline.
+**Privacy and scope:** No account, network, telemetry, new stored data fields or shared module changes. All prior 12 modes, 65 audio files and recoverable farm deletion preserved.
+**Release gate:** Full browser regression plus position, item identity, cancellation, undo, touch-pointer simulation, offline and migration checks. Physical iPad/installed-PWA acceptance pending. Rollback to f56eba43afc5680fe8c7ba763087c4cd1e761cfa with compatible local data.

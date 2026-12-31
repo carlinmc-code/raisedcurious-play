@@ -170,7 +170,7 @@ function farmPreview(farm){
 }
 function openFarm(id){
  const f=farmGallery.farms.find(f=>f.id===id);if(!f)return;
- buildState={farm:f,items:f.items,selected:'cow',remove:false,serial:Math.max(0,...f.items.map(it=>it.key))};
+ buildState={farm:f,items:f.items,selected:'cow',remove:false,history:[],serial:Math.max(0,...f.items.map(it=>it.key))};
  clean();renderBuild();say('build');
 }
 function newFarm(){
@@ -222,7 +222,97 @@ function renderFarmGallery(){
  game.querySelectorAll('[data-restore-farm]').forEach(el=>el.onclick=()=>restoreRemovedFarm(Number(el.dataset.restoreFarm)));
  game.querySelectorAll('[data-undo-farm]').forEach(el=>el.onclick=()=>restoreRemovedFarm(Number(el.dataset.undoFarm)));
 }
-function renderBuild(){const b=buildState;panel('Build Your Own Farm','Choose a picture, then tap the farm. Your farm saves here automatically.','<button data-action="farm-gallery" class="farm-gallery-back" aria-label="Back to my farms">▦ My Farms</button>'+helpButton+'<button data-action="save-farm" class="save-farm" aria-label="Save farm">💾 Save</button><button data-action="undo" aria-label="Undo last placement">↶</button><button data-action="remove" aria-label="Remove an item" aria-pressed="'+b.remove+'">🗑</button>','<div class="build-palette" aria-label="Farm items">'+buildItems.map(id=>'<button data-build-pick="'+id+'" aria-label="Choose '+names[id]+'" aria-pressed="'+(!b.remove&&b.selected===id)+'">'+sprite(id)+'</button>').join('')+'</div><div class="world build-world" id="build-world" tabindex="0" role="group" aria-label="Farm layout. Tap to place, or press Enter to place at the next open spot.">'+b.items.map(it=>'<button class="animal build-item" data-built="'+it.key+'" aria-label="'+(b.remove?'Remove ':'Hear ')+names[it.id]+'" style="--x:'+it.x+'%;--y:'+it.y+'%;--w:15%">'+sprite(it.id)+'</button>').join('')+'</div><div class="round-bottom"><span>'+ (b.remove?'🗑 Tap an item to remove it':'☝ '+names[b.selected])+'</span><span>'+b.items.length+' / '+BUILD_LIMIT+'</span><span class="farm-save-status" role="status" data-state="'+farmGallery.status+'">'+saveLabel(farmGallery.status)+'</span></div>');const world=$('#build-world');function place(x,y){if(b.remove||b.items.length>=BUILD_LIMIT)return;const close=b.items.some(it=>Math.abs(it.x-x)<8&&Math.abs(it.y-y)<8);if(close)return;b.items.push({id:b.selected,x,y,key:++b.serial});saveBuild();audioAction(b.selected);renderBuild()}game.querySelectorAll('[data-build-pick]').forEach(el=>el.onclick=()=>{b.selected=el.dataset.buildPick;b.remove=false;say(b.selected);renderBuild()});world.onclick=e=>{if(e.target.closest('[data-built]'))return;const r=world.getBoundingClientRect();place(Math.max(9,Math.min(91,(e.clientX-r.left)/r.width*100)),Math.max(23,Math.min(90,(e.clientY-r.top)/r.height*100)))};world.onkeydown=e=>{if(e.target!==world||!['Enter',' '].includes(e.key))return;e.preventDefault();const spot=huntPositions.find(([x,y])=>!b.items.some(it=>Math.abs(it.x-x)<8&&Math.abs(it.y-y)<8));if(spot)place(...spot)};game.querySelectorAll('[data-built]').forEach(el=>el.onclick=()=>{const i=b.items.findIndex(it=>it.key===+el.dataset.built);if(i<0)return;if(b.remove){b.items.splice(i,1);saveBuild();renderBuild()}else{audioAction(b.items[i].id);animate(el)}});bind('remove',()=>{b.remove=!b.remove;renderBuild()});bind('undo',()=>{if(b.items.length){b.items.pop();saveBuild()}renderBuild()});bind('save-farm',()=>{saveBuild();renderBuild()});bind('farm-gallery',renderFarmGallery);roundHelp('build')}
+// Keep layout coordinates in percentages, independent of phone/tablet orientation.
+const clampBuildX=x=>Math.max(9,Math.min(91,x)),clampBuildY=y=>Math.max(23,Math.min(90,y));
+function buildPosition(x,y){return {x:Math.round(clampBuildX(x)*1000)/1000,y:Math.round(clampBuildY(y)*1000)/1000}}
+function buildOccupied(b,pos,key=null){return b.items.some(it=>it.key!==key&&Math.abs(it.x-pos.x)<8&&Math.abs(it.y-pos.y)<8)}
+function rememberBuild(b){b.history.push(b.items.map(it=>({...it})));if(b.history.length>30)b.history.shift()}
+function undoBuild(b){
+ if(b.history.length){const prior=b.history.pop();b.items.splice(0,b.items.length,...prior);saveBuild()}
+ else if(b.items.length){b.items.pop();saveBuild()} // Preserve v2.3's undo-last-placement fallback on reopening a farm.
+ renderBuild();
+}
+function refreshBuildStatus(){
+ const label=game.querySelector('.farm-save-status');if(label){label.dataset.state=farmGallery.status;label.textContent=saveLabel(farmGallery.status)}
+ const undo=game.querySelector('[data-action=undo]');if(undo)undo.setAttribute('aria-label',buildState.history.length?'Undo last change':'Undo last placement');
+}
+function setBuildPosition(el,pos){el.style.setProperty('--x',pos.x+'%');el.style.setProperty('--y',pos.y+'%')}
+function commitBuildMove(b,item,el,pos){
+ if(pos.x===item.x&&pos.y===item.y)return false;
+ if(buildOccupied(b,pos,item.key))return false;
+ rememberBuild(b);item.x=pos.x;item.y=pos.y;setBuildPosition(el,pos);saveBuild();refreshBuildStatus();return true;
+}
+function bindBuildMovement(world,b){
+ let suppressClick=false;
+ // A drag never falls through to the tap-to-place or tap-to-hear handlers.
+ world.addEventListener('pointerdown',e=>{if(e.isPrimary!==false)suppressClick=false},true);
+ world.addEventListener('click',e=>{if(suppressClick&&e.detail!==0){suppressClick=false;e.preventDefault();e.stopImmediatePropagation()}},true);
+ world.querySelectorAll('[data-built]').forEach(el=>{
+  const item=b.items.find(it=>it.key===Number(el.dataset.built));if(!item)return;
+  el.addEventListener('pointerdown',e=>{
+   if(b.remove||e.isPrimary===false||e.button!==0||drag)return;
+   const pid=e.pointerId,rect=world.getBoundingClientRect();if(!rect.width||!rect.height)return;
+   const origin={x:e.clientX,y:e.clientY},start={x:item.x,y:item.y};let last=start,moved=false,active=true;
+   function cleanup(){
+    if(!active)return;active=false;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);
+    window.removeEventListener('pointercancel',cancel);window.removeEventListener('blur',abort);window.removeEventListener('resize',abort);el.removeEventListener('lostpointercapture',cancel);
+    el.classList.remove('build-dragging');setBuildPosition(el,{x:item.x,y:item.y});
+    try{if(el.hasPointerCapture(pid))el.releasePointerCapture(pid)}catch{}
+    if(drag===cleanup)drag=null;
+   }
+   function update(ev){
+    const dx=ev.clientX-origin.x,dy=ev.clientY-origin.y;
+    if(!moved&&Math.hypot(dx,dy)<8)return;
+    if(!moved){moved=true;suppressClick=true;el.classList.add('build-dragging')}
+    const pos=buildPosition(start.x+dx/rect.width*100,start.y+dy/rect.height*100);
+    // Let the object stop at the last free location instead of hiding another item.
+    if(!buildOccupied(b,pos,item.key)){last=pos;setBuildPosition(el,last)}
+    if(ev.cancelable)ev.preventDefault();
+   }
+   function move(ev){if(active&&ev.pointerId===pid)update(ev)}
+   function up(ev){
+    if(!active||ev.pointerId!==pid)return;update(ev);
+    const target=last,wasMoved=moved;cleanup();
+    if(wasMoved)commitBuildMove(b,item,el,target);
+   }
+   function cancel(ev){if(ev.pointerId===pid)cleanup()}
+   function abort(){cleanup()}
+   drag=cleanup;window.addEventListener('pointermove',move,{passive:false});window.addEventListener('pointerup',up);
+   window.addEventListener('pointercancel',cancel);window.addEventListener('blur',abort);window.addEventListener('resize',abort);el.addEventListener('lostpointercapture',cancel);
+   try{el.setPointerCapture(pid)}catch{} // Window listeners also support devices without capture.
+  });
+  el.addEventListener('keydown',e=>{
+   const offsets={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]};
+   if(b.remove||!offsets[e.key])return;e.preventDefault();e.stopPropagation();
+   const [dx,dy]=offsets[e.key];commitBuildMove(b,item,el,buildPosition(item.x+dx,item.y+dy));
+  });
+ });
+}
+function renderBuild(){
+ if(drag)drag();const b=buildState;
+ panel('Build Your Own Farm','Tap the farm to place a picture. Drag animals and machines to move them.',
+ '<button data-action="farm-gallery" class="farm-gallery-back" aria-label="Back to my farms">▦ My Farms</button>'+helpButton+
+ '<button data-action="save-farm" class="save-farm" aria-label="Save farm">💾 Save</button><button data-action="undo" aria-label="'+(b.history.length?'Undo last change':'Undo last placement')+'">↶</button><button data-action="remove" aria-label="Remove an item" aria-pressed="'+b.remove+'">🗑</button>',
+ '<div class="build-palette" aria-label="Farm items">'+buildItems.map(id=>'<button data-build-pick="'+id+'" aria-label="Choose '+names[id]+'" aria-pressed="'+(!b.remove&&b.selected===id)+'">'+sprite(id)+'</button>').join('')+'</div>'+
+ '<div class="world build-world '+(b.remove?'build-removing':'')+'" id="build-world" tabindex="0" role="group" aria-label="Farm layout. Tap to place. Drag placed objects or focus and use arrow keys to move them.">'+b.items.map(it=>'<button class="animal build-item" data-built="'+it.key+'" aria-label="'+(b.remove?'Remove ':'Hear or move ')+names[it.id]+'" style="--x:'+it.x+'%;--y:'+it.y+'%;--w:15%">'+sprite(it.id)+'</button>').join('')+'</div>'+
+ '<div class="round-bottom"><span>'+ (b.remove?'🗑 Tap an item to remove it':'☝ Place · ↔ Move')+'</span><span>'+b.items.length+' / '+BUILD_LIMIT+'</span><span class="farm-save-status" role="status" data-state="'+farmGallery.status+'">'+saveLabel(farmGallery.status)+'</span></div>');
+ const world=$('#build-world');
+ function place(x,y){
+  if(b.remove||b.items.length>=BUILD_LIMIT)return;
+  const pos=buildPosition(x,y);if(buildOccupied(b,pos))return;
+  rememberBuild(b);b.items.push({id:b.selected,x:pos.x,y:pos.y,key:++b.serial});saveBuild();audioAction(b.selected);renderBuild();
+ }
+ game.querySelectorAll('[data-build-pick]').forEach(el=>el.onclick=()=>{b.selected=el.dataset.buildPick;b.remove=false;say(b.selected);renderBuild()});
+ world.onclick=e=>{if(e.target.closest('[data-built]'))return;const r=world.getBoundingClientRect();place((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)};
+ world.onkeydown=e=>{if(e.target!==world||!['Enter',' '].includes(e.key))return;e.preventDefault();const spot=huntPositions.find(([x,y])=>!buildOccupied(b,{x,y}));if(spot)place(...spot)};
+ game.querySelectorAll('[data-built]').forEach(el=>el.onclick=()=>{
+  const i=b.items.findIndex(it=>it.key===Number(el.dataset.built));if(i<0)return;
+  if(b.remove){rememberBuild(b);b.items.splice(i,1);saveBuild();renderBuild()}
+  else{audioAction(b.items[i].id);animate(el)}
+ });
+ bindBuildMovement(world,b);
+ bind('remove',()=>{b.remove=!b.remove;renderBuild()});bind('undo',()=>undoBuild(b));bind('save-farm',()=>{saveBuild();renderBuild()});bind('farm-gallery',renderFarmGallery);roundHelp('build');
+}
 
 switchMode('puzzle');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
