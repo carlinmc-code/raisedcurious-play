@@ -1,6 +1,6 @@
-# Life on the Farm 2.1 — executive overview
-**Objective:** Let children return to their own farm without setup and hear differentiated baby-animal sounds.
-**Delivered:** A single automatically saved, locally restored farm with explicit Save confirmation; My Saved Farm shortcut; baby animals in the builder; distinct calf, foal, piglet and existing chick effects, wired into matching and exploration. All 12 activities and existing preferences retained.
-**Privacy:** Local versioned object layout only, no cloud upload, child identifiers, account changes, telemetry or remote diagnostics. Save belongs to the browser storage partition; clearing site data removes it. Invalid saves and blocked writes are handled safely.
-**Audio:** Three new Fal ElevenLabs sound effects, 62 original assets retained. 65 local clips, versioned offline cache. Human listening and physical iPad checks remain owner acceptance.
-**Release gate:** Browser tests cover all 12 activities plus save/reload/undo/removal, offline editing/restoration, malformed storage rejection, denied writes and call mapping. Rollback to 65cbeba3cb34ae04bccaaa84e404a589406079f2 without deleting the additive save. No unrelated app or module change.
+# Life on the Farm 2.2 — executive overview
+**Objective:** Independent, picture-led selection of multiple saved farms for pre-readers.
+**Delivered:** My Farms gallery with visual thumbnails of each scene, large plus tile and one-tap editing. Up to 50 independent local farms (15 items each); explicit and automatic saves. Existing single-farm layout is migrated intact, without erasing the rollback snapshot. All 12 activities and 65 audio assets retained.
+**Privacy:** Local browser gallery only; no login, cloud sync, personal identifiers, telemetry or data changes. Storage is browser-specific and clearing site data removes it. No whole-farm deletion or automatic eviction; capacity is protected.
+**Engineering:** Additive validated version 2 schema; malformed data protected; denied writes and detected cross-tab save conflicts report Not saved. New offline cache version. No shared module changes.
+**Release gate:** Exact preview browser regression, migration, thumbnails, isolation, reload and offline edits, capacity, invalid/blocked storage and conflict handling, live launcher verification. Real iPad/installed-PWA checks remain owner acceptance. Rollback to 6994a4ead3ba89c4a289ac7c804f446e04c29b7a; both local keys retained. 

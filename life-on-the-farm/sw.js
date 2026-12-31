@@ -1,5 +1,5 @@
-const CACHE='rc-farm-v2.1.0-release-1';
-const CORE=['./','./index.html','./style.css?v=6','./game.js?v=6','./manifest.webmanifest','./assets/icon.svg','./assets/animals.webp','./assets/equipment.webp','./assets/farm.webp','./assets/audio/manifest.json'];
+const CACHE='rc-farm-v2.2.0-release-1';
+const CORE=['./','./index.html','./style.css?v=7','./game.js?v=7','./manifest.webmanifest','./assets/icon.svg','./assets/animals.webp','./assets/equipment.webp','./assets/farm.webp','./assets/audio/manifest.json'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);const r=await c.match('./assets/audio/manifest.json');const j=await r.json();const urls=[...new Set([...Object.values(j.effects),...Object.values(j.voices)])].filter(x=>typeof x==='string'&&x.startsWith('./assets/audio/'));await c.addAll(urls);await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('rc-farm-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 // Safari may request audio byte ranges even when a full MP3 is cached.

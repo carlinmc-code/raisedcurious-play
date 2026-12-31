@@ -4,7 +4,7 @@ const equipment=['tractor','combine','trailer','watercan','barn','hay','carrot',
 const names={apple:'Apple',watercan:'Watering can',combine:'Combine harvester',hay:'Hay bale',...Object.fromEntries([...animals,...equipment].filter(id=>!['watercan','combine','hay'].includes(id)).map(id=>[id,id[0].toUpperCase()+id.slice(1)]))};
 const assetSounds={watercan:'water',barn:'door',hay:'harvest',carrot:'harvest',corn:'harvest',pumpkin:'harvest'};
 const primary=[['puzzle','🧩','Puzzle'],['explore','🏡','Explore'],['hunt','📷','Photo Hunt'],['feed','🥕','Feed Animals'],['sounds','👂','Animal Sounds']];
-const moreModes=[['babies','🐣','Find My Baby'],['eggs','🥚','Collect Eggs'],['build','🚜','Build Your Farm']];
+const moreModes=[['babies','🐣','Find My Baby'],['eggs','🥚','Collect Eggs'],['build','🚜','My Farms']];
 const originalModes=[['care','🪮','Animal Care'],['machines','🚜','Machines'],['grow','🌱','Grow'],['day','☀️','Farm Day']];
 const modes=[...primary,...moreModes,...originalModes];
 const narration=Object.fromEntries(modes.map(([id])=>[id,id]));
@@ -27,10 +27,10 @@ function btn(label,icon,action,extra=''){return '<button type="button" data-acti
 function panel(title,desc,controls,body){game.innerHTML='<section class="panel"><div class="panelhead"><div><h2>'+title+'</h2><p>'+desc+'</p></div><div class="controls">'+controls+'</div></div>'+body+'</section>'}
 function bind(action,fn){game.querySelectorAll('[data-action="'+action+'"]').forEach(el=>el.addEventListener('click',fn))}
 function clean(){if(drag)drag();timers.forEach(clearInterval);timers=[];stop(effect);stop(voice);document.querySelectorAll('.ghost').forEach(e=>e.remove())}
-function switchMode(id){const renderer={puzzle:renderPuzzle,explore:renderExplore,care:renderCare,machines:renderMachines,grow:renderGrow,day:renderDay,hunt:renderHunt,feed:renderFeed,sounds:renderSounds,babies:renderBabies,eggs:renderEggs,build:renderBuild,more:renderMore}[id];if(!renderer)return;clean();mode=id;document.querySelectorAll('#tabs button').forEach(el=>{el.setAttribute('aria-pressed',String(el.dataset.mode===id||el.dataset.mode==='more'&&moreModes.concat(originalModes).some(m=>m[0]===id)))});renderer();if(id!=='more')say(narration[id]);}
+function switchMode(id){const renderer={puzzle:renderPuzzle,explore:renderExplore,care:renderCare,machines:renderMachines,grow:renderGrow,day:renderDay,hunt:renderHunt,feed:renderFeed,sounds:renderSounds,babies:renderBabies,eggs:renderEggs,build:renderFarmGallery,more:renderMore}[id];if(!renderer)return;clean();mode=id;document.querySelectorAll('#tabs button').forEach(el=>{el.setAttribute('aria-pressed',String(el.dataset.mode===id||el.dataset.mode==='more'&&moreModes.concat(originalModes).some(m=>m[0]===id)))});renderer();if(id!=='more'&&id!=='build')say(narration[id]);}
 $('#tabs').innerHTML=[...primary,['more','⋯','More Activities']].map(([id,icon,label])=>'<button data-mode="'+id+'" aria-pressed="false"><span class="emoji" aria-hidden="true">'+icon+'</span>'+label+'</button>').join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)switchMode(b.dataset.mode)});
-function renderMore(){const tile=([id,icon,label])=>'<button class="activity-tile" data-mode="'+id+'"><span aria-hidden="true">'+icon+'</span>'+label+'</button>';panel('More Activities','','','<div class="activity-grid">'+moreModes.map(([id,icon,label])=>tile([id,icon,id==='build'&&buildState.status==='saved'&&buildState.items.length?'My Saved Farm':label])).join('')+'</div><details class="classic"><summary>Original farm activities</summary><div class="activity-grid">'+originalModes.map(tile).join('')+'</div></details>');game.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode))}
+function renderMore(){const tile=([id,icon,label])=>'<button class="activity-tile" data-mode="'+id+'"><span aria-hidden="true">'+icon+'</span>'+label+'</button>';panel('More Activities','','','<div class="activity-grid">'+moreModes.map(tile).join('')+'</div><details class="classic"><summary>Original farm activities</summary><div class="activity-grid">'+originalModes.map(tile).join('')+'</div></details>');game.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode))}
 function updateSettings(){document.body.classList.toggle('reduced',!settings.motion);$('#sound').textContent=settings.mute?'🔇':'🔊';$('#sound').setAttribute('aria-pressed',String(settings.mute));if(settings.mute||!settings.sound)stop(effect);if(settings.mute||!settings.voice)stop(voice);if(settings.mute||!settings.ambient||!settings.sound)stop(ambient);saveSettings()}
 $('#sound').onclick=()=>{settings.mute=!settings.mute;updateSettings();startAmbient()};
 $('#settings').onclick=()=>{for(const k of ['sound','voice','ambient','motion'])$('#opt-'+k).checked=settings[k];for(const k of ['volume','voicevolume','ambientvolume'])$('#opt-'+k).value=settings[k];$('#parent').showModal()};
@@ -106,37 +106,76 @@ let eggState=null;
 function newEggs(){const n=1+Math.floor(Math.random()*5);eggState={n,positions:shuffle(huntPositions).slice(0,n),found:new Set()}}
 function renderEggs(){if(!eggState)newEggs();const e=eggState,done=e.found.size===e.n;panel('Collect the Eggs','Tap each egg to fill the basket.',helpButton+'<button data-action="reset" aria-label="New egg collection">↻</button>','<div class="world egg-world">'+e.positions.map(([x,y],i)=>e.found.has(i)?'':'<button class="egg-item" style="--x:'+x+'%;--y:'+y+'%" data-egg="'+i+'" aria-label="Collect egg '+(i+1)+'">🥚</button>').join('')+'</div><div class="egg-basket" aria-live="polite"><span>🧺</span><strong>'+e.found.size+' / '+e.n+'</strong><span>'+Array.from({length:e.n},(_,i)=>'<span class="'+(i<e.found.size?'filled':'empty')+'">🥚</span>').join('')+'</span></div><div class="round-bottom">'+(done?retryButton:'')+'</div>');game.querySelectorAll('[data-egg]').forEach(el=>el.onclick=()=>{const i=Number(el.dataset.egg);if(e.found.has(i))return;e.found.add(i);effectPlay('harvest');renderEggs();if(e.found.size===e.n)say('done')});for(const a of ['reset','again'])bind(a,()=>{newEggs();renderEggs()});roundHelp('eggs')}
 const buildItems=['cow','horse','pig','sheep','goat','hen','duck','dog','cat','calf','foal','piglet','chick','tractor','combine','trailer','barn','hay','carrot','corn','pumpkin'];
-// One local farm per browser storage partition; no profile, network or telemetry.
-const BUILD_SAVE_KEY='rc.farm.builder.v1';
-const BUILD_LIMIT=15;
-function readSavedFarm(storage){
- try{
-  const raw=storage.getItem(BUILD_SAVE_KEY);if(raw===null)return {items:[],status:'idle'};
-  if(raw.length>4096)throw Error('Invalid farm');
-  const data=JSON.parse(raw);
-  if(data?.version!==1||!Array.isArray(data.items)||data.items.length>BUILD_LIMIT)throw Error('Invalid farm');
-  const seen=new Set();
-  const items=data.items.map(it=>{
-   if(!it||!buildItems.includes(it.id)||!Number.isFinite(it.x)||!Number.isFinite(it.y)||it.x<9||it.x>91||it.y<23||it.y>90||!Number.isSafeInteger(it.key)||it.key<1||it.key>1000000000||seen.has(it.key))throw Error('Invalid farm');
-   seen.add(it.key);return {id:it.id,x:it.x,y:it.y,key:it.key};
-  });
-  return {items,status:'saved'};
- }catch{return {items:[],status:'unavailable'}}
+// Local-only versioned farm gallery. Never upload, identify a child, or overwrite a concurrent save.
+const LEGACY_FARM_KEY='rc.farm.builder.v1',GALLERY_KEY='rc.farm.gallery.v2';
+const BUILD_LIMIT=15,FARM_LIMIT=50,GALLERY_BYTES=131072;
+function validateFarmItems(items){
+ if(!Array.isArray(items)||items.length>BUILD_LIMIT)throw Error('Invalid farm');
+ const seen=new Set();
+ return items.map(it=>{
+  if(!it||!buildItems.includes(it.id)||!Number.isFinite(it.x)||!Number.isFinite(it.y)||it.x<9||it.x>91||it.y<23||it.y>90||!Number.isSafeInteger(it.key)||it.key<1||it.key>1000000000||seen.has(it.key))throw Error('Invalid farm item');
+  seen.add(it.key);return {id:it.id,x:it.x,y:it.y,key:it.key};
+ });
 }
-function restoreBuild(){try{return readSavedFarm(localStorage)}catch{return {items:[],status:'unavailable'}}}
-const restoredBuild=restoreBuild();
-let buildState={items:restoredBuild.items,selected:'cow',remove:false,serial:Math.max(0,...restoredBuild.items.map(it=>it.key)),status:restoredBuild.status};
-function saveBuild(){
- const b=buildState;
+function restoreGallery(){
+ let raw;
  try{
-  const items=b.items.map(({id,x,y,key})=>({id,x,y,key}));
-  localStorage.setItem(BUILD_SAVE_KEY,JSON.stringify({version:1,items}));
-  b.status='saved';return true;
- }catch{b.status='unavailable';return false}
+  raw=localStorage.getItem(GALLERY_KEY);
+  if(raw!==null){
+   if(raw.length>GALLERY_BYTES)throw Error('Invalid gallery');
+   const record=JSON.parse(raw),seen=new Set();
+   if(record?.version!==2||!Array.isArray(record.farms)||record.farms.length>FARM_LIMIT)throw Error('Invalid gallery');
+   const farms=record.farms.map(f=>{
+    if(!f||!Number.isSafeInteger(f.id)||f.id<1||f.id>1000000000||seen.has(f.id))throw Error('Invalid farm id');
+    seen.add(f.id);return {id:f.id,items:validateFarmItems(f.items)};
+   });
+   return {farms,raw,status:'saved',locked:false,migrate:false};
+  }
+  const old=localStorage.getItem(LEGACY_FARM_KEY);
+  if(old===null)return {farms:[],raw:null,status:'idle',locked:false,migrate:false};
+  if(old.length>4096)throw Error('Invalid legacy farm');
+  const record=JSON.parse(old);
+  if(record?.version!==1)throw Error('Invalid legacy farm');
+  return {farms:[{id:1,items:validateFarmItems(record.items)}],raw:null,status:'idle',locked:false,migrate:true};
+ }catch{return {farms:[],raw,status:'unavailable',locked:typeof raw==='string',migrate:false}}
 }
+const farmGallery=restoreGallery();
+let buildState=null;
+function saveGallery(){
+ try{
+  // A different tab or invalid v2 record must not be silently replaced.
+  if(farmGallery.locked||localStorage.getItem(GALLERY_KEY)!==farmGallery.raw)throw Error('Save conflict');
+  const farms=farmGallery.farms.map(f=>({id:f.id,items:validateFarmItems(f.items)}));
+  const raw=JSON.stringify({version:2,farms});
+  if(raw.length>GALLERY_BYTES)throw Error('Gallery full');
+  localStorage.setItem(GALLERY_KEY,raw);farmGallery.raw=raw;farmGallery.status='saved';return true;
+ }catch{farmGallery.status='unavailable';return false}
+}
+if(farmGallery.migrate)saveGallery(); // v1 stays untouched for rollback.
+function saveBuild(){return saveGallery()}
 function saveLabel(status){return status==='saved'?'✓ Saved':status==='unavailable'?'⚠ Not saved':'💾 Ready to save'}
-
-function renderBuild(){const b=buildState;panel('Build Your Own Farm','Choose a picture, then tap the farm. Your farm saves here automatically.',helpButton+'<button data-action="save-farm" class="save-farm" aria-label="Save farm">💾 Save</button><button data-action="undo" aria-label="Undo last placement">↶</button><button data-action="remove" aria-label="Remove an item" aria-pressed="'+b.remove+'">🗑</button>','<div class="build-palette" aria-label="Farm items">'+buildItems.map(id=>'<button data-build-pick="'+id+'" aria-label="Choose '+names[id]+'" aria-pressed="'+(!b.remove&&b.selected===id)+'">'+sprite(id)+'</button>').join('')+'</div><div class="world build-world" id="build-world" tabindex="0" role="group" aria-label="Farm layout. Tap to place, or press Enter to place at the next open spot.">'+b.items.map(it=>'<button class="animal build-item" data-built="'+it.key+'" aria-label="'+(b.remove?'Remove ':'Hear ')+names[it.id]+'" style="--x:'+it.x+'%;--y:'+it.y+'%;--w:15%">'+sprite(it.id)+'</button>').join('')+'</div><div class="round-bottom"><span>'+ (b.remove?'🗑 Tap an item to remove it':'☝ '+names[b.selected])+'</span><span>'+b.items.length+' / '+BUILD_LIMIT+'</span><span class="farm-save-status" role="status" data-state="'+b.status+'">'+saveLabel(b.status)+'</span></div>');const world=$('#build-world');function place(x,y){if(b.remove||b.items.length>=BUILD_LIMIT)return;const close=b.items.some(it=>Math.abs(it.x-x)<8&&Math.abs(it.y-y)<8);if(close)return;b.items.push({id:b.selected,x,y,key:++b.serial});saveBuild();audioAction(b.selected);renderBuild()}game.querySelectorAll('[data-build-pick]').forEach(el=>el.onclick=()=>{b.selected=el.dataset.buildPick;b.remove=false;say(b.selected);renderBuild()});world.onclick=e=>{if(e.target.closest('[data-built]'))return;const r=world.getBoundingClientRect();place(Math.max(9,Math.min(91,(e.clientX-r.left)/r.width*100)),Math.max(23,Math.min(90,(e.clientY-r.top)/r.height*100)))};world.onkeydown=e=>{if(e.target!==world||!['Enter',' '].includes(e.key))return;e.preventDefault();const spot=huntPositions.find(([x,y])=>!b.items.some(it=>Math.abs(it.x-x)<8&&Math.abs(it.y-y)<8));if(spot)place(...spot)};game.querySelectorAll('[data-built]').forEach(el=>el.onclick=()=>{const i=b.items.findIndex(it=>it.key===+el.dataset.built);if(i<0)return;if(b.remove){b.items.splice(i,1);saveBuild();renderBuild()}else{audioAction(b.items[i].id);animate(el)}});bind('remove',()=>{b.remove=!b.remove;renderBuild()});bind('undo',()=>{if(b.items.length){b.items.pop();saveBuild()}renderBuild()});bind('save-farm',()=>{saveBuild();renderBuild()});roundHelp('build')}
+function farmPreview(farm){
+ return '<span class="farm-preview" aria-hidden="true">'+farm.items.map(it=>'<span class="farm-preview-item" data-preview-item="'+it.id+'" style="--x:'+it.x+'%;--y:'+it.y+'%">'+sprite(it.id)+'</span>').join('')+'</span>';
+}
+function openFarm(id){
+ const f=farmGallery.farms.find(f=>f.id===id);if(!f)return;
+ buildState={farm:f,items:f.items,selected:'cow',remove:false,serial:Math.max(0,...f.items.map(it=>it.key))};
+ clean();renderBuild();say('build');
+}
+function newFarm(){
+ if(farmGallery.farms.length>=FARM_LIMIT)return;
+ const id=1+Math.max(0,...farmGallery.farms.map(f=>f.id));
+ if(id>1000000000)return;
+ farmGallery.farms.unshift({id,items:[]});saveGallery();openFarm(id);
+}
+function renderFarmGallery(){
+ clean();buildState=null;
+ const available=farmGallery.farms.length<FARM_LIMIT;
+ const cards=farmGallery.farms.map(f=>'<button type="button" class="farm-card" data-open-farm="'+f.id+'" aria-label="Open farm '+f.id+'">'+farmPreview(f)+'<span class="farm-card-icons" aria-hidden="true">'+[...new Set(f.items.map(it=>it.id))].slice(0,4).map(sprite).join('')+'</span><span class="farm-card-caption"><span aria-hidden="true">🏡</span> Farm '+f.id+' <span aria-hidden="true">▶</span></span></button>').join('');
+ panel('My Farms','Tap a farm picture to play, or the plus to make a new one.','','<div class="farm-gallery"><button type="button" class="farm-card farm-card-new" data-action="new-farm" aria-label="Create a new farm" '+(available?'':'disabled')+'><span class="farm-preview farm-new-preview" aria-hidden="true"><span class="farm-plus">+</span></span><span class="farm-card-caption">New Farm</span></button>'+cards+'</div>'+(available?'':'<p class="farm-gallery-note" role="status">All 50 farm spaces are full. Your farms are safe.</p>')+(farmGallery.status==='unavailable'?'<p class="farm-gallery-note" role="status">⚠ Farm changes are not saved in this browser.</p>':''));
+ bind('new-farm',newFarm);game.querySelectorAll('[data-open-farm]').forEach(el=>el.onclick=()=>openFarm(Number(el.dataset.openFarm)));
+}
+function renderBuild(){const b=buildState;panel('Build Your Own Farm','Choose a picture, then tap the farm. Your farm saves here automatically.','<button data-action="farm-gallery" class="farm-gallery-back" aria-label="Back to my farms">▦ My Farms</button>'+helpButton+'<button data-action="save-farm" class="save-farm" aria-label="Save farm">💾 Save</button><button data-action="undo" aria-label="Undo last placement">↶</button><button data-action="remove" aria-label="Remove an item" aria-pressed="'+b.remove+'">🗑</button>','<div class="build-palette" aria-label="Farm items">'+buildItems.map(id=>'<button data-build-pick="'+id+'" aria-label="Choose '+names[id]+'" aria-pressed="'+(!b.remove&&b.selected===id)+'">'+sprite(id)+'</button>').join('')+'</div><div class="world build-world" id="build-world" tabindex="0" role="group" aria-label="Farm layout. Tap to place, or press Enter to place at the next open spot.">'+b.items.map(it=>'<button class="animal build-item" data-built="'+it.key+'" aria-label="'+(b.remove?'Remove ':'Hear ')+names[it.id]+'" style="--x:'+it.x+'%;--y:'+it.y+'%;--w:15%">'+sprite(it.id)+'</button>').join('')+'</div><div class="round-bottom"><span>'+ (b.remove?'🗑 Tap an item to remove it':'☝ '+names[b.selected])+'</span><span>'+b.items.length+' / '+BUILD_LIMIT+'</span><span class="farm-save-status" role="status" data-state="'+farmGallery.status+'">'+saveLabel(farmGallery.status)+'</span></div>');const world=$('#build-world');function place(x,y){if(b.remove||b.items.length>=BUILD_LIMIT)return;const close=b.items.some(it=>Math.abs(it.x-x)<8&&Math.abs(it.y-y)<8);if(close)return;b.items.push({id:b.selected,x,y,key:++b.serial});saveBuild();audioAction(b.selected);renderBuild()}game.querySelectorAll('[data-build-pick]').forEach(el=>el.onclick=()=>{b.selected=el.dataset.buildPick;b.remove=false;say(b.selected);renderBuild()});world.onclick=e=>{if(e.target.closest('[data-built]'))return;const r=world.getBoundingClientRect();place(Math.max(9,Math.min(91,(e.clientX-r.left)/r.width*100)),Math.max(23,Math.min(90,(e.clientY-r.top)/r.height*100)))};world.onkeydown=e=>{if(e.target!==world||!['Enter',' '].includes(e.key))return;e.preventDefault();const spot=huntPositions.find(([x,y])=>!b.items.some(it=>Math.abs(it.x-x)<8&&Math.abs(it.y-y)<8));if(spot)place(...spot)};game.querySelectorAll('[data-built]').forEach(el=>el.onclick=()=>{const i=b.items.findIndex(it=>it.key===+el.dataset.built);if(i<0)return;if(b.remove){b.items.splice(i,1);saveBuild();renderBuild()}else{audioAction(b.items[i].id);animate(el)}});bind('remove',()=>{b.remove=!b.remove;renderBuild()});bind('undo',()=>{if(b.items.length){b.items.pop();saveBuild()}renderBuild()});bind('save-farm',()=>{saveBuild();renderBuild()});bind('farm-gallery',renderFarmGallery);roundHelp('build')}
 
 switchMode('puzzle');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});

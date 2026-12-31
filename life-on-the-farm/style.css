@@ -29,3 +29,21 @@
 .farm-save-status{font-size:13px;font-weight:700;color:var(--forest);white-space:nowrap}
 .farm-save-status[data-state=unavailable]{color:#935d20}
 .round-bubble[data-action=baby-name]{cursor:pointer;border:1px solid var(--line);min-height:74px}
+
+/* Real layout thumbnails, rendered from local scene art rather than a screenshot. */
+.farm-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;padding:4px}
+.farm-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:8px;background:#fff;border:2px solid #cfdfbd;border-radius:17px;overflow:hidden;cursor:pointer}
+.farm-card:focus-visible,.farm-card-new:focus-visible{outline:4px solid #e6b351;outline-offset:2px}
+.farm-preview{display:block;position:relative;width:100%;aspect-ratio:1.65;overflow:hidden;border-radius:11px;background:#a3c67d url("./assets/farm.webp") center center/cover no-repeat}
+.farm-preview-item{position:absolute;left:var(--x);top:var(--y);width:15%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.farm-preview-item .sprite{display:block;width:100%;height:100%}
+.farm-card-caption{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:clamp(13px,2.5vw,18px);font-weight:750;color:var(--forest)}
+.farm-card-new{border:2px dashed #769d53;background:#edf5e2}
+.farm-new-preview{display:grid;place-items:center}
+.farm-plus{display:grid;place-items:center;width:clamp(52px,9vw,80px);aspect-ratio:1;border:3px solid #fff;border-radius:50%;background:var(--forest);color:#fff;font-size:clamp(42px,7vw,68px);line-height:1;box-shadow:0 4px 12px #142b2280}
+.farm-card-new .farm-card-caption{justify-content:center}
+.farm-gallery-note{background:#fff3db;padding:12px;border-radius:12px;color:#935d20}
+.farm-gallery-back{background:#edf5e2;color:var(--forest);font-weight:750}
+@media(max-width:670px){.farm-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0}.farm-card{padding:5px;gap:4px;border-radius:12px}.farm-card-caption{font-size:12px}.farm-preview{aspect-ratio:1.35}}
+.farm-card-icons{display:flex;align-items:center;gap:4px;min-height:32px;justify-content:center}
+.farm-card-icons .sprite{width:min(18%,42px);aspect-ratio:1}
