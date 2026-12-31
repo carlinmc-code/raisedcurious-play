@@ -1,6 +1,6 @@
-# Life on the Farm 2.0 — executive overview
-**Objective:** Make the farm independently playable by a pre-reader without removing familiar activities.
-**Capabilities:** Five primary activities (Puzzle, Explore, Photo Hunt, Feed Animals, Animal Sounds); More Activities adds Find My Baby, Collect Eggs and Build Your Farm, and retains Animal Care, Machines, Grow and Farm Day. Puzzle has a simpler default view and explicit replay; Explore has sound/name controls. The new interactions are picture-led, untimed, and have calm hints rather than penalties. Builder supports tap placement and removal, with a 15-object session cap.
-**Audio:** Six new natural Fal narration clips from the existing Rachel voice family, 56 previous audio files retained, offline local assets only. Existing calf/foal/piglet effects remain adult aliases.
-**Privacy and scope:** No accounts, new data capture or changes to Family Progress, shared modules, launcher metadata, or other Play applications. Local preferences preserved. Builder state is session-only.
-**Release gate:** Browser regression on exact preview commit, original modes, mobile/tablet layouts, settings, offline and audio integrity. Real iPad Safari, installed PWA, and human listening remain owner acceptance checks. Rollback to ecab2c0dcc213122e50bf4b559732d074e1cca48; no migration.
+# Life on the Farm 2.1 — executive overview
+**Objective:** Let children return to their own farm without setup and hear differentiated baby-animal sounds.
+**Delivered:** A single automatically saved, locally restored farm with explicit Save confirmation; My Saved Farm shortcut; baby animals in the builder; distinct calf, foal, piglet and existing chick effects, wired into matching and exploration. All 12 activities and existing preferences retained.
+**Privacy:** Local versioned object layout only, no cloud upload, child identifiers, account changes, telemetry or remote diagnostics. Save belongs to the browser storage partition; clearing site data removes it. Invalid saves and blocked writes are handled safely.
+**Audio:** Three new Fal ElevenLabs sound effects, 62 original assets retained. 65 local clips, versioned offline cache. Human listening and physical iPad checks remain owner acceptance.
+**Release gate:** Browser tests cover all 12 activities plus save/reload/undo/removal, offline editing/restoration, malformed storage rejection, denied writes and call mapping. Rollback to 65cbeba3cb34ae04bccaaa84e404a589406079f2 without deleting the additive save. No unrelated app or module change.

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),cp=require('node:child_process'),path=require('node:path');
 const base=path.join(__dirname,'..'),manifest=JSON.parse(fs.readFileSync(path.join(base,'assets/audio/manifest.json'))),provenance=JSON.parse(fs.readFileSync(path.join(base,'assets/audio/provenance.json')));
-assert.equal(Object.keys(manifest.effects).length,22);assert.equal(Object.keys(manifest.voices).length,40);
+assert.equal(Object.keys(manifest.effects).length,25);assert.equal(Object.keys(manifest.voices).length,40);
 const unique=new Set();
 for(const kind of ['effects','voices'])for(const [key,url] of Object.entries(manifest[kind])){
  assert.match(url,/^\.\/assets\/audio\/[a-z-]+\.mp3$/);
@@ -9,5 +9,5 @@ for(const kind of ['effects','voices'])for(const [key,url] of Object.entries(man
  const seconds=Number(cp.execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',file],{encoding:'utf8'}).trim());
  assert(seconds>0.15&&seconds<15,key+' duration '+seconds);
 }
-console.log('PASS: 62 local audio clips; exact key, checksum, unique content and MP3 duration.');
+console.log('PASS: 65 local audio clips; exact key, checksum, unique content and MP3 duration.');
 

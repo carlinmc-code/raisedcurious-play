@@ -21,7 +21,10 @@
     "door": "./assets/audio/fx-door.mp3",
     "harvest": "./assets/audio/fx-harvest.mp3",
     "brush": "./assets/audio/fx-brush.mp3",
-    "ambience": "./assets/audio/fx-ambience.mp3"
+    "ambience": "./assets/audio/fx-ambience.mp3",
+    "calf": "./assets/audio/fx-calf.mp3",
+    "foal": "./assets/audio/fx-foal.mp3",
+    "piglet": "./assets/audio/fx-piglet.mp3"
   },
   "voices": {
     "welcome": "./assets/audio/voice-welcome.mp3",

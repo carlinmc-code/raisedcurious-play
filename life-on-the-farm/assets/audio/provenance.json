@@ -361,7 +361,25 @@
     "ambience": {
       "request_id": "01a2c8b9-e6d3-7622-8b9e-7bfa83c5446e",
       "sha256": "8ce6da37db1c3925673fbcd048f6d9a978acfb11194086597a3a14617243eb24"
+    },
+    "calf": {
+      "request_id": "01a2ccef-703d-7382-8117-7ca4f3a468be",
+      "prompt": "An isolated real newborn domestic cow calf calling softly: a higher-pitched, short, slightly nasal young calf moo followed by a quieter little moo, naturally breathy and gentle. Clean close field-recorded animal vocalization, no adult cow moo, no music, no human voice, no other animals, no environmental noise.",
+      "sha256": "23659320b739bef2fb46a1f6fee4f54677e2f5a8fde4e85b7b2f2022a76d7e36",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    "foal": {
+      "request_id": "01a2ccef-703e-77e1-bf7e-bb162bc14e41",
+      "prompt": "An isolated young horse foal making a gentle high-pitched whinny, a short airy rising squeaky neigh and soft breath, recognizably a baby horse, natural close field recording, no adult horse call, no hoof sounds, no speech, no music or other animals.",
+      "sha256": "9b06472d54622c6052d5893b3f3c7a63a3193f6f2388df2205554dfb7143bf46",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    "piglet": {
+      "request_id": "01a2ccef-7033-70c0-8880-c2955ea290f9",
+      "prompt": "An isolated young domestic piglet making a few gentle short high-pitched oinks and soft little snuffling grunts, realistic young pig vocalization, not a distress scream. Clean close field recording, no adult pig, no speech, music, other animals or background noise.",
+      "sha256": "09bf2c52dbbae033fc7fc518bdfcb2388e06a7f0accdfb12bdc230827f9d092b",
+      "model": "elevenlabs/sound-effects/v3"
     }
   },
-  "enhancement": "v2.0.0: six new Rachel prompts; original 56 audio assets retained"
+  "enhancement": "v2.1.0: three distinct baby animal effects added; existing 62 assets retained"
 }
