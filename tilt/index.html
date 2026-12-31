@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/assets/rc-local-diagnostics-v0.1.0.js" data-app="raisedcurious-play" data-activity="tilt" data-release="debug-pilot-20261227.1"></script>
+<script src="/assets/rc-local-diagnostics-v0.1.0.js" data-app="raisedcurious-play" data-activity="tilt" data-release="tilt-2.1.0-rc.1"></script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Tilt Maze</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/kit.css?v=504a9b0d6d3a">
+<link rel="stylesheet" href="../shared/kit.css?v=dc94b54ef402">
 <style>
   #motionGate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;
     background:rgba(16,13,36,.94);color:#F4F6FF;text-align:center;overflow:auto}
   #motionGate[hidden]{display:none}
+  #motionStatus{position:fixed;z-index:12;left:50%;top:55px;transform:translateX(-50%);
+    font:700 13px system-ui,sans-serif;background:#24163e;color:#F4F6FF;padding:6px 12px;border-radius:14px;
+    max-width:90vw;text-align:center;pointer-events:none}
+  #motionStatus[hidden]{display:none}
+  @media(max-height:430px){#motionStatus{top:42px;font-size:12px;padding:4px 8px}}
   .motion-card{max-width:420px;display:grid;justify-items:center;gap:12px}
   .motion-card h1{font-size:clamp(24px,5vw,35px);line-height:1.1}
   .motion-card p{font-size:16px;line-height:1.4;color:#D6D8EB;max-width:32ch;font-weight:600}
@@ -33,26 +38,31 @@
 </head>
 <body>
 <canvas id="stage"></canvas>
+<p id="motionStatus" role="status" aria-live="polite" hidden></p>
 <section id="motionGate" aria-label="Enable tilt controls">
   <div class="motion-card">
     <div class="tilt-demo" aria-hidden="true"></div>
     <h1 id="motionTitle">Tilt the iPad!</h1>
-    <p id="motionMessage" role="status" aria-live="polite">Hold the iPad almost flat and rock it to roll the marble.</p>
+    <p id="motionMessage" role="status" aria-live="polite">Hold the screen facing up. Lower an edge to roll the marble that way.</p>
     <button id="tiltBtn" type="button">Enable motion</button>
     <a id="gateHome" href="../">Home</a>
   </div>
 </section>
-<script src="../shared/kit.js?v=504a9b0d6d3a"></script>
-<script src="./motion-v2.js"></script>
+<script src="../shared/kit.js?v=dc94b54ef402"></script>
+<script src="./motion-v2.1.js"></script>
+<script src="./roll-v2.1.js"></script>
 <script>
 'use strict';
 /* The accelerometer is the ONLY steering input. The animated tablet
    replaces the shared finger-drag guide. No sensor data leaves this page. */
-Kit.init('🌀', 'Tilt Maze');
+const motionCheck=location.hash==='#motion-check';
+Kit.init('🌀', motionCheck?'Motion check':'Tilt Maze');
 const ctx = Kit.ctx;
 const gate=document.getElementById('motionGate'),button=document.getElementById('tiltBtn');
 const title=document.getElementById('motionTitle'),message=document.getElementById('motionMessage');
 const embedded=window.self!==window.top;
+const status=document.getElementById('motionStatus');
+if(motionCheck){document.querySelector('.kit-home').href='./';document.getElementById('gateHome').href='./';document.getElementById('gateHome').textContent='Return to maze';}
 if(location.hash==='#launcher' && !embedded){
   document.querySelector('.kit-home').href='https://launch.raisedcurious.com/';
   document.querySelector('.kit-home').setAttribute('aria-label','Return to Curious Club');
@@ -60,71 +70,91 @@ if(location.hash==='#launcher' && !embedded){
 }
 const motion=TiltMotion.create();
 let gx=0,gy=0,active=false,listening=false,attempt=0,timer=0,reading=false;
-const screenAngle=()=>Number.isFinite(screen.orientation?.angle)?screen.orientation.angle:(Number(window.orientation)||0);
+let granted=false,pendingPermission=false,hasPlayed=false,lastAngle=null;
+const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
+const screenAngle=()=>TiltMotion.resolveAngle(screen.orientation?.angle,window.orientation,appleTouch,screen.orientation?.type||'');
 const suffix=embedded?' If motion is blocked, use the Curious Club game menu (⋯), then Open separately.':'';
+function statusText(text){
+  if(status.textContent!==text)status.textContent=text;
+  status.hidden=!text;
+}
 function gateState(heading,detail,label,disabled=false){
   title.textContent=heading;message.textContent=detail;button.textContent=label;button.disabled=disabled;gate.hidden=false;
+  statusText('');
+}
+function freezeMotion(){
+  active=false;gx=gy=0;marble.vx=marble.vy=0;
 }
 function stopMotion(){
-  ++attempt;clearTimeout(timer);window.removeEventListener('devicemotion',onMotion);
-  listening=false;active=false;reading=false;gx=gy=0;motion.reset();marble.vx=marble.vy=0;
+  ++attempt;pendingPermission=false;clearTimeout(timer);window.removeEventListener('devicemotion',onMotion);
+  listening=false;reading=false;lastAngle=null;hasPlayed=false;motion.reset();freezeMotion();
 }
 function failMotion(heading,detail){
-  stopMotion();gateState(heading,detail+suffix,'Try again');
+  stopMotion();granted=false;gateState(heading,detail+suffix,'Try again');
 }
 function waitForMotion(){
   clearTimeout(timer);
-  gateState('Hold steady','Hold the screen facing up, almost flat.','Checking motion…',true);
+  gateState('Hold the screen up','Lower an edge to roll the marble in that direction.','Checking motion…',true);
   timer=setTimeout(()=>{
-    if(!active)failMotion(reading?'Hold the iPad flatter':'No motion detected',
-      reading?'Hold the iPad almost flat and steady, then try again.':'Allow Motion & Orientation access. This game needs a device with working motion sensors.');
+    // Keep the listener alive even if Safari delivers data late. A valid
+    // reading automatically clears this prompt; Retry is also available.
+    if(!active)gateState(reading?'Face the screen up':'No motion detected',
+      (reading?'Hold the screen facing up, then gently tilt.':'Allow Motion & Orientation access. Tilt the iPad or tap Try again.')+suffix,'Try again');
   },6000);
+}
+function beginListening(){
+  window.removeEventListener('devicemotion',onMotion);
+  listening=true;reading=false;hasPlayed=false;motion.reset();lastAngle=null;freezeMotion();waitForMotion();
+  window.addEventListener('devicemotion',onMotion,{passive:true});
 }
 function onMotion(ev){
   if(!listening||document.hidden)return;
-  const sample=motion.sample(ev.accelerationIncludingGravity,screenAngle(),performance.now());
+  const angle=screenAngle(),sample=motion.sample(ev.accelerationIncludingGravity,angle,performance.now());
   if(sample.state==='invalid')return;
   reading=true;
-  if(sample.state==='calibrating'){
-    if(active){active=false;gx=gy=0;marble.vx=marble.vy=0;waitForMotion();}
-    return;
-  }
-  clearTimeout(timer);gx=sample.x;gy=sample.y;
-  if(!active){active=true;gate.hidden=true;Sound.ding();}
+  if(sample.state==='calibrating')return;
+  if(lastAngle!==null&&lastAngle!==angle)marble.vx=marble.vy=0;
+  lastAngle=angle;clearTimeout(timer);gx=sample.x;gy=sample.y;
+  if(!active){active=true;gate.hidden=true;if(!hasPlayed)Sound.ding();hasPlayed=true;}
+  if(motionCheck){
+    const direction=Math.hypot(gx,gy)<.04?'level':Math.abs(gx)>Math.abs(gy)?(gx>0?'right →':'← left'):(gy>0?'down ↓':'↑ up');
+    statusText('Motion ready • '+angle+'° • '+direction);
+  }else statusText('');
 }
 button.addEventListener('click',async()=>{
   stopMotion();
   const id=attempt;
   Sound.unlock();
   if(!window.isSecureContext||typeof DeviceMotionEvent==='undefined'){
-    failMotion('Motion unavailable','Open this game on an iPad or phone with motion sensors over HTTPS.');return;
+    failMotion('Motion unavailable','Open on an iPad or phone with motion sensors over HTTPS.');return;
   }
   gateState('Allow motion','Choose Allow if your iPad asks for Motion & Orientation access.','Waiting…',true);
   try{
-    // Call synchronously within the tap, before any other awaited work.
     if(typeof DeviceMotionEvent.requestPermission==='function'){
-      const result=await DeviceMotionEvent.requestPermission();
-      if(id!==attempt)return;
+      pendingPermission=true;const result=await DeviceMotionEvent.requestPermission();
+      if(id!==attempt)return;pendingPermission=false;
       if(result!=='granted'){failMotion('Motion not allowed','Choose Allow to play with the iPad motion sensor.');return;}
     }
-    if(id!==attempt||document.hidden)return;
-    listening=true;waitForMotion();
-    window.addEventListener('devicemotion',onMotion,{passive:true});
+    if(id!==attempt)return;
+    granted=true;if(!document.hidden)beginListening();
   }catch(error){
     if(id===attempt)failMotion('Motion unavailable','Motion permission could not be enabled. Try again.');
   }
 });
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden && (listening||button.disabled)){
-    stopMotion();gateState('Motion paused','Hold the iPad steady to continue.','Resume motion');
-  }
-});
-window.addEventListener('pagehide',()=>{
-  if(listening||button.disabled){stopMotion();gateState('Motion paused','Hold the iPad steady to continue.','Resume motion');}
-});
+function suspendMotion(){
+  if(pendingPermission){freezeMotion();return;}
+  if(listening||button.disabled){stopMotion();gateState('Motion paused','Motion will resume when the iPad is ready.','Resume motion');}
+}
+function resumeMotion(){
+  if(granted&&!pendingPermission&&!listening&&!document.hidden)beginListening();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendMotion();else resumeMotion();});
+window.addEventListener('pagehide',suspendMotion);
+window.addEventListener('pageshow',resumeMotion);
 function centerMotion(){
-  if(!listening){gateState('Tilt the iPad!','Hold the iPad almost flat, then enable motion.','Enable motion');return;}
-  active=false;reading=false;gx=gy=0;marble.vx=marble.vy=0;motion.reset();waitForMotion();
+  // Recenter resets momentum and polarity, NOT the gravity vector.
+  if(!listening){if(granted)resumeMotion();else gateState('Tilt the iPad!','Hold the screen facing up, then enable motion.','Enable motion');return;}
+  beginListening();
 }
 
 /* three hand-drawn layouts as wall rectangles in unit coords [x,y,w,h] */
@@ -133,7 +163,7 @@ const LAYOUTS = [
   { walls: [[0,0.3,0.65,0.05],[0.35,0.62,0.65,0.05],[0.62,0.3,0.05,0.16]], cup: [0.1,0.88], start: [0.08,0.1] },
   { walls: [[0.25,0.2,0.5,0.05],[0.25,0.2,0.05,0.42],[0.45,0.45,0.05,0.4],[0.7,0.2,0.05,0.42]], cup: [0.5,0.32], start: [0.08,0.85] }
 ];
-let level = 0, marble = { x: 0, y: 0, vx: 0, vy: 0, r: 22 }, win = 0, confetti = [];
+let level = 0, marble = { x: 0, y: 0, vx: 0, vy: 0, r: 22 }, win = 0, confetti = [], previousBoard=null;
 
 // Keep walls and targets inside the playable rectangle, even inside
 // the shorter launcher frame or in phone landscape.
@@ -143,65 +173,52 @@ function board(){
 }
 function point(p){const b=board();return {x:b.x+b.w*p[0],y:b.y+b.h*p[1]};}
 function wallRects(){
+  if(motionCheck)return [];
   const b=board();
   return LAYOUTS[level].walls.map(w=>({x:b.x+w[0]*b.w,y:b.y+w[1]*b.h,w:w[2]*b.w,h:w[3]*b.h}));
 }
+function radius(b){return Math.min(22,b.w*.037,b.h*.037);}
 function loadLevel(i){
   level=(i+LAYOUTS.length)%LAYOUTS.length;
-  const b=board(),p=point(LAYOUTS[level].start);
-  marble.r=clamp(Math.min(b.w,b.h)*.037,7,22);
-  marble.x=p.x;marble.y=p.y;marble.vx=marble.vy=0;win=0;confetti=[];
+  const b=board(),p=point(motionCheck?[.5,.5]:LAYOUTS[level].start);
+  marble.r=radius(b);
+  const legal=TiltRoll.nearest(p.x,p.y,marble.r,b,wallRects())||p;
+  marble.x=legal.x;marble.y=legal.y;marble.vx=marble.vy=0;win=0;confetti=[];previousBoard=b;
   Sound.ding();
 }
-Kit.onResize=()=>loadLevel(level);
+Kit.onResize=()=>{
+  const b=board(),old=previousBoard;
+  if(!old){loadLevel(level);return;}
+  if(old.x===b.x&&old.y===b.y&&old.w===b.w&&old.h===b.h)return;
+  const x=b.x+(marble.x-old.x)/old.w*b.w,y=b.y+(marble.y-old.y)/old.h*b.h;
+  marble.r=radius(b);const p=TiltRoll.nearest(x,y,marble.r,b,wallRects());
+  if(!p){loadLevel(level);return;}
+  marble.x=p.x;marble.y=p.y;marble.vx=marble.vy=0;previousBoard=b;
+};
 loadLevel(0);
-const tools=Kit.tray([{icon:'⏭️',id:'next'},{icon:'🔁',id:'again'},{icon:'⚖️',id:'center'}],
+const tools=Kit.tray(motionCheck?[{icon:'🔁',id:'again'},{icon:'⚖️',id:'center'}]:[{icon:'⏭️',id:'next'},{icon:'🔁',id:'again'},{icon:'⚖️',id:'center'}],
   id=>id==='center'?centerMotion():loadLevel(id==='next'?level+1:level),null);
-const labels=['Next maze','Restart maze','Recenter motion'];
+const labels=motionCheck?['Restart motion check','Recenter motion']:['Next maze','Restart maze','Recenter motion'];
 [...tools.querySelectorAll('button')].forEach((b,i)=>{b.title=labels[i];b.setAttribute('aria-label',labels[i]);});
 
-function collide(w){
-  const nx=clamp(marble.x,w.x,w.x+w.w),ny=clamp(marble.y,w.y,w.y+w.h);
-  const dx=marble.x-nx,dy=marble.y-ny,d=Math.hypot(dx,dy);
-  if(d>=marble.r)return;
-  let x,y,push;
-  if(d>0){x=dx/d;y=dy/d;push=marble.r-d;}
-  else {
-    // A center inside a rectangle must still be pushed out.
-    const sides=[[marble.x-w.x,-1,0],[w.x+w.w-marble.x,1,0],[marble.y-w.y,0,-1],[w.y+w.h-marble.y,0,1]];
-    sides.sort((a,b)=>a[0]-b[0]);[push,x,y]=sides[0];push+=marble.r;
-  }
-  marble.x+=x*push;marble.y+=y*push;
-  const into=marble.vx*x+marble.vy*y;
-  if(into<0){marble.vx-=1.35*into*x;marble.vy-=1.35*into*y;if(-into>120)Sound.thud();}
-}
 Kit.loop((dt,t)=>{
   const L=LAYOUTS[level],b=board(),cup=point(L.cup);
   if(active&&!motion.fresh(performance.now())){
-    failMotion('Motion paused','The iPad stopped sending motion data. Hold steady and try again.');
+    // Sensor streams may stop briefly when motion is unchanged, the OS
+    // interrupts, or Safari throttles. Freeze safely but keep listening.
+    freezeMotion();statusText('Tilt to resume');
+  }
+  if(listening&&hasPlayed&&!active&&motion.age(performance.now())>4000&&gate.hidden){
+    gateState('Motion paused','Gently tilt the iPad to resume, or tap Try again.','Try again');
   }
   const ax=active?gx:0,ay=active?gy:0;
   if(active&&win<=0){
-    // Substeps prevent tunneling at low frame rates. No pointer/touch input.
-    const walls=wallRects(),steps=Math.max(1,Math.ceil(dt/.006)),step=dt/steps;
-    const maxSpeed=Math.min(700,marble.r*60);
-    for(let i=0;i<steps;i++){
-      marble.vx=(marble.vx+ax*1300*step)*Math.exp(-1.8*step);
-      marble.vy=(marble.vy+ay*1300*step)*Math.exp(-1.8*step);
-      const speed=Math.hypot(marble.vx,marble.vy);
-      if(speed>maxSpeed){marble.vx*=maxSpeed/speed;marble.vy*=maxSpeed/speed;}
-      marble.x+=marble.vx*step;marble.y+=marble.vy*step;
-      if(marble.x<b.x+marble.r){marble.x=b.x+marble.r;if(marble.vx<0)marble.vx*=-.35;}
-      if(marble.x>b.x+b.w-marble.r){marble.x=b.x+b.w-marble.r;if(marble.vx>0)marble.vx*=-.35;}
-      if(marble.y<b.y+marble.r){marble.y=b.y+marble.r;if(marble.vy<0)marble.vy*=-.35;}
-      if(marble.y>b.y+b.h-marble.r){marble.y=b.y+b.h-marble.r;if(marble.vy>0)marble.vy*=-.35;}
-      for(const w of walls)collide(w);
-      if(Math.hypot(marble.x-cup.x,marble.y-cup.y)<marble.r*1.55){
-        win=2.4;Sound.ding();Sound.boing();
-        for(let k=0;k<30;k++)confetti.push({x:cup.x,y:cup.y,vx:rand(-200,200),vy:rand(-380,-80),
-          c:pick(['#FFD24A','#FF6FA5','#38BDF8','#4ADE80']),a:1});
-        break;
-      }
+    const walls=wallRects();
+    TiltRoll.step(marble,ax,ay,dt,b,walls);
+    if(!motionCheck&&Math.hypot(marble.x-cup.x,marble.y-cup.y)<marble.r*1.55){
+      win=2.4;marble.vx=marble.vy=0;Sound.ding();Sound.boing();
+      for(let k=0;k<30;k++)confetti.push({x:cup.x,y:cup.y,vx:rand(-200,200),vy:rand(-380,-80),
+        c:pick(['#FFD24A','#FF6FA5','#38BDF8','#4ADE80']),a:1});
     }
   }else if(active&&win>0){
     win-=dt;if(win<=0)loadLevel(level+1);
@@ -223,9 +240,9 @@ Kit.loop((dt,t)=>{
     ctx.beginPath(); ctx.roundRect(w.x, w.y, w.w, w.h, 10); ctx.fill(); ctx.stroke();
   }
   const cx=cup.x,cy=cup.y;
-  ctx.fillStyle = 'rgba(255,210,74,.25)';
+  if(!motionCheck){ctx.fillStyle = 'rgba(255,210,74,.25)';
   ctx.beginPath(); ctx.arc(cx, cy, marble.r*1.8 + Math.sin(t * 4)*Math.min(4,marble.r*.18), 0, 6.28); ctx.fill();
-  drawEmoji(ctx,'🏆',cx,cy,marble.r*2.35);
+  drawEmoji(ctx,'🏆',cx,cy,marble.r*2.35);}
 
   // marble with rolling highlight
   ctx.fillStyle = '#38BDF8';

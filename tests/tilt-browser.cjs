@@ -26,14 +26,16 @@ try{
   await page.touchscreen.tap(width*.8,height*.7);
   await page.waitForTimeout(200);
   assert.deepEqual(await page.evaluate(()=>({x:marble.x,y:marble.y})),p0,'finger must not steer');
-  const raw=angle===90?[0,4,9]:angle===270?[0,-4,9]:[-4,0,9];
+  const raw=angle===90?[0,-4,9]:angle===270?[0,4,9]:[-4,0,9];
   await page.evaluate(raw=>{clearInterval(pulse);window.pulse=setInterval(()=>sim(...raw),20)},raw);
   await page.waitForTimeout(420);
   const p1=await page.evaluate(()=>({x:marble.x,y:marble.y}));
   assert(p1.x>p0.x+5,'accelerometer moves right '+JSON.stringify({p0,p1,angle}));
   assert(Math.abs(p1.y-p0.y)<.01,'no accidental vertical steering');
   await page.evaluate(()=>clearInterval(pulse));await page.waitForTimeout(1400);
-  assert.equal(await page.locator('#motionTitle').innerText(),'Motion paused');
+  assert.equal(await page.locator('#motionStatus').innerText(),'Tilt to resume');
+  await page.evaluate(()=>{window.pulse=setInterval(()=>sim(0,0,9.8),20)});
+  await page.waitForFunction(()=>document.querySelector('#motionStatus').hidden);
   assert.equal(await page.locator('#gateHome').getAttribute('href'),'https://launch.raisedcurious.com/');
   assert.equal(await page.locator('.kit-home').getAttribute('href'),'https://launch.raisedcurious.com/');
   await ctx.close();console.log('PASS browser '+width+'×'+height+' '+angle+'°: enable, calibrate, no touch, tilt, stale recovery, home');

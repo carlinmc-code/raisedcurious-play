@@ -1,4 +1,4 @@
-import {boot,Sound,settings} from '../assets/toy.js?v=504a9b0d6d3a';
+import {boot,Sound,settings} from '../assets/toy.js?v=dc94b54ef402';
 import {round,emoji,burst,particles} from '../assets/new-toys.js?v=1';
 import {createArena,tick,takeEvents,setDestination,setAim,steer,shoot,trace,ARENAS,RADIUS,SIZE} from './model.js?v=1';
 let state=createArena(),tool='move',W=0,H=0,board={x:0,y:0,size:300},fx=[],rings=[],active=null,lastMove=-1,aimVisible=0;
