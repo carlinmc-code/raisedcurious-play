@@ -57,6 +57,12 @@
     "pumpkin": "./assets/audio/voice-pumpkin.mp3",
     "apple": "./assets/audio/voice-apple.mp3",
     "done": "./assets/audio/voice-done.mp3",
-    "match": "./assets/audio/voice-match.mp3"
+    "match": "./assets/audio/voice-match.mp3",
+    "hunt": "./assets/audio/voice-hunt.mp3",
+    "feed": "./assets/audio/voice-feed.mp3",
+    "sounds": "./assets/audio/voice-sounds.mp3",
+    "babies": "./assets/audio/voice-babies.mp3",
+    "eggs": "./assets/audio/voice-eggs.mp3",
+    "build": "./assets/audio/voice-build.mp3"
   }
 }

@@ -241,6 +241,36 @@
       "start": 49.32,
       "end": 50.68,
       "sha256": "c23acf1c25230da08214087f39876a76af6c30e4605dc33bc699758bbc421c17"
+    },
+    "hunt": {
+      "request_id": "01a2cce5-9bf2-76d3-a23b-3191e59a81b6",
+      "text": "Choose a picture. Look around the farm, then tap the matching animal or machine.",
+      "sha256": "068351804bd83471140d744fbe0767d807808db1f0a0e22f38da26a65b541d3c"
+    },
+    "feed": {
+      "request_id": "01a2cce5-9bea-70f1-90cf-3c318eaa4c07",
+      "text": "Choose the right food for the hungry animal.",
+      "sha256": "52aaaace5cae8a847392f900bc6ac8717cc847e3b7158101167ae41ba95cbc62"
+    },
+    "sounds": {
+      "request_id": "01a2cce5-9bf3-7bd2-a6a8-84c509ece714",
+      "text": "Listen closely. Which animal made that sound?",
+      "sha256": "c533ffc5f46a7fa9bd73896201c6113a6ee6d4f8e11715710f48a468a5d2bffc"
+    },
+    "babies": {
+      "request_id": "01a2cce5-9bed-7473-be47-dc7910eefb8d",
+      "text": "Find the baby that belongs with its parent.",
+      "sha256": "b9931c4b8119e979086ef47884513efc63ab7cac3a01e638d59fcb8bd31fa1db"
+    },
+    "eggs": {
+      "request_id": "01a2cce5-9beb-7462-a864-46d399f81ad6",
+      "text": "Tap the eggs to put them in the basket.",
+      "sha256": "865c16eb16bbd338d1e7739d0acfa4bdac9bed6a2ea3b06426c74b32531ea9e7"
+    },
+    "build": {
+      "request_id": "01a2cce5-9bf5-70a0-9b83-bb740a5d3e10",
+      "text": "Choose an animal or a machine, then tap anywhere on your farm to place it.",
+      "sha256": "d4d0f0192e29ac797047af8e2a2676742ab5f4d4644c06f19339fd5369379fa2"
     }
   },
   "effects": {
@@ -332,5 +362,6 @@
       "request_id": "01a2c8b9-e6d3-7622-8b9e-7bfa83c5446e",
       "sha256": "8ce6da37db1c3925673fbcd048f6d9a978acfb11194086597a3a14617243eb24"
     }
-  }
+  },
+  "enhancement": "v2.0.0: six new Rachel prompts; original 56 audio assets retained"
 }

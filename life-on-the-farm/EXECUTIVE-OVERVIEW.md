@@ -1,10 +1,6 @@
-# Life on the Farm — v1.0.0 candidate
-**Objective:** Give pre-readers a calm, picture-led farm playground supporting visual matching, sequencing, early vocabulary and cause-and-effect.
-
-**Capabilities:** Six modes: farm shape puzzles (tap or drag), farm exploration, animal care, farm machines, growing and harvesting, and daily farm chores. Original realistic-looking animals and equipment. Local Fal audio: 22 sound effects and 34 guidance/name phrases, with independent volumes and global mute. No required login, telemetry or personal data; settings remain local.
-
-**Evidence:** Earlier desktop visual preview passed representative interactions across all six modes. Audio static tests verify 56 unique files, source hashes, format/duration, and manifest mapping. JavaScript syntax passes. Actual auditory quality, physical iPad/iPhone Safari, offline reinstall and final launcher integration still require verification. Baby animals reuse adult calls pending dedicated assets.
-
-**Release:** Isolated Play branch candidate; no production deployment or catalog update. Production approval must identify exact reviewed commit and launcher route. Rollback: restore prior production commit and catalog; no schema or stored child-data changes.
-
-**Modules:** Registry reviewed; relevant contracts were candidates rather than approved consumable implementations; no new module adoption or upgrade.
+# Life on the Farm 2.0 — executive overview
+**Objective:** Make the farm independently playable by a pre-reader without removing familiar activities.
+**Capabilities:** Five primary activities (Puzzle, Explore, Photo Hunt, Feed Animals, Animal Sounds); More Activities adds Find My Baby, Collect Eggs and Build Your Farm, and retains Animal Care, Machines, Grow and Farm Day. Puzzle has a simpler default view and explicit replay; Explore has sound/name controls. The new interactions are picture-led, untimed, and have calm hints rather than penalties. Builder supports tap placement and removal, with a 15-object session cap.
+**Audio:** Six new natural Fal narration clips from the existing Rachel voice family, 56 previous audio files retained, offline local assets only. Existing calf/foal/piglet effects remain adult aliases.
+**Privacy and scope:** No accounts, new data capture or changes to Family Progress, shared modules, launcher metadata, or other Play applications. Local preferences preserved. Builder state is session-only.
+**Release gate:** Browser regression on exact preview commit, original modes, mobile/tablet layouts, settings, offline and audio integrity. Real iPad Safari, installed PWA, and human listening remain owner acceptance checks. Rollback to ecab2c0dcc213122e50bf4b559732d074e1cca48; no migration.

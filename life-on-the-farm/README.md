@@ -23,3 +23,9 @@ Cloudflare preview commit 4ee350f8f45e03fab50383d485946396a4f52278 deployed succ
 
 Run: node tests/audio.cjs (requires ffprobe).
 Cached MP3 byte-range response unit checks passed (six cases); full Safari offline validation pending.
+
+
+## v2.0.0 — farm activity refresh (2026-12-31)
+Five primary activities: Puzzle (familiar matching, simplified optional controls and replay), Explore (animal name and call controls), Photo Hunt (picture-to-scene matching, three difficulties, hints), Feed Animals (food picture match), Animal Sounds (listen and choose, visual fallback). More Activities: Find My Baby (four existing parent/baby pairs), Collect Eggs (1–5), Build Your Farm (tap-to-place, tap-to-hear, undo/remove, session-local layout), and all four untouched original modes. No data schema changes, tracking, account or external audio calls. Existing settings key is unchanged. Six new local Fal Rachel voice prompts and 56 prior clips. No new provider calls during play. Existing baby animal calls remain adult aliases.
+Module review: M027/M028 0.1.0, M033/M034 0.2.0, N018 0.2.0 remain contract candidates; no lockfile or production module upgrade. Candidate reusable primitives for separate review: picture-target scene hunt, accessible visual sound fallback, and tap placement. No module feedback includes game/child data.
+Rollback: restore previous farm-only deployment/commit ecab2c0dcc213122e50bf4b559732d074e1cca48. No changes to Play main, Feed the Farm or Family Progress.
