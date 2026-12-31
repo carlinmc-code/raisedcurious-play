@@ -16,7 +16,7 @@ module.exports=async function verifyFarm({page,browser,url}){
  assert(JSON.stringify((await findFarm(1)).items)===JSON.stringify(legacy.items),'legacy items and coordinates preserved exactly');
  assert(await count('[data-open-farm="1"] [data-preview-item]')===2,'legacy visual thumbnail contains actual farm objects');
  await openFarm(1);assert(await count('[data-built]')===2,'migrated farm opens');await backGallery();
- assert(await count('[data-action=new-farm]')===1,'picture-led new farm action');
+ assert(await count('[data-action=new-farm]')===1,'picture-led new farm action');await go('puzzle');
  for(let i=0;i<4;i++){const q=p.locator('.piece:not(.used)').first(),id=await q.getAttribute('data-piece');await q.click();await click('[data-slot='+id+']')};assert(await count('.matched')===4,'puzzle tap completion');await click('.complete-next');assert(await count('.matched')===0,'puzzle replay');
  let q=p.locator('.piece:not(.used)').first(),id=await q.getAttribute('data-piece');await q.dragTo(p.locator('[data-slot='+id+']'));assert(await count('.matched')===1,'puzzle drag');
  await click('.puzzle-options summary');await click('[data-level=hard]');assert(await count('.piece')===12,'puzzle hard');await click('[data-pack=machines]');assert(await count('.piece')===6,'puzzle machines');await click('[data-level=easy]');
