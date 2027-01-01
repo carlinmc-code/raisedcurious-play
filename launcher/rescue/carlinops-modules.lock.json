@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "staging candidate only; owner release and consumer-adoption approval required",
+  "modules": {
+    "M038": {
+      "version": "0.1.0",
+      "files": {
+        "game-rescue.mjs": "b34ab950beda1a0c263c00977b16c71bb155167fda6a2142eada3d19b5f01cba"
+      },
+      "package": "game-rescue.mjs",
+      "maturity": "contract_candidate",
+      "sourceCommit": "0dd920be77ad0d765d1b117e31d5fa7ebd0fcc1a",
+      "local": "vendor/game-rescue.mjs"
+    },
+    "M003": {
+      "version": "0.1.0",
+      "files": {
+        "access.mjs": "df72d517bde1cf0bb4e6d1348e3fb72a7ab8ac44e360905fe24d3c46bf0689e1"
+      },
+      "package": "access.mjs",
+      "maturity": "contract_candidate",
+      "sourceCommit": "3f4d3fedd4865a9f75d16bc5d3d183e36aa35fa4",
+      "local": "vendor/access.mjs"
+    },
+    "M007": {
+      "version": "0.1.0",
+      "files": {
+        "security.mjs": "dbb3e794d3152b483219ca0c3784aa757af9cc76b9cff470236d3b34865e98e5"
+      },
+      "package": "security.mjs",
+      "maturity": "contract_candidate",
+      "sourceCommit": "3f4d3fedd4865a9f75d16bc5d3d183e36aa35fa4",
+      "local": "vendor/security.mjs"
+    }
+  }
+}

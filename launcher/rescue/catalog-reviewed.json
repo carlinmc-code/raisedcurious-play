@@ -1,0 +1,262 @@
+[
+  {
+    "id": "learning",
+    "url": "https://learning.raisedcurious.com/"
+  },
+  {
+    "id": "learning-counting",
+    "url": "https://learning.raisedcurious.com/counting"
+  },
+  {
+    "id": "learning-sounds",
+    "url": "https://learning.raisedcurious.com/sounds"
+  },
+  {
+    "id": "learning-shapes",
+    "url": "https://learning.raisedcurious.com/shapes"
+  },
+  {
+    "id": "learning-patterns",
+    "url": "https://learning.raisedcurious.com/patterns"
+  },
+  {
+    "id": "learning-feelings",
+    "url": "https://learning.raisedcurious.com/feelings"
+  },
+  {
+    "id": "learning-talk",
+    "url": "https://learning.raisedcurious.com/talk"
+  },
+  {
+    "id": "learning-stories",
+    "url": "https://learning.raisedcurious.com/stories"
+  },
+  {
+    "id": "learning-routine",
+    "url": "https://learning.raisedcurious.com/routine"
+  },
+  {
+    "id": "learning-board",
+    "url": "https://learning.raisedcurious.com/board"
+  },
+  {
+    "id": "letters",
+    "url": "https://letters.raisedcurious.com/"
+  },
+  {
+    "id": "match",
+    "url": "https://match.raisedcurious.com/"
+  },
+  {
+    "id": "dino",
+    "url": "https://dino.raisedcurious.com/"
+  },
+  {
+    "id": "underwater",
+    "url": "https://underwater.raisedcurious.com/"
+  },
+  {
+    "id": "santa",
+    "url": "https://santa.raisedcurious.com/"
+  },
+  {
+    "id": "wiggle",
+    "url": "https://wiggle-world2.raisedcurious.com/"
+  },
+  {
+    "id": "keyboard",
+    "url": "https://keyboard.raisedcurious.com/"
+  },
+  {
+    "id": "christmas-village",
+    "url": "https://village.raisedcurious.com/"
+  },
+  {
+    "id": "play-ricochet",
+    "url": "https://play.raisedcurious.com/ricochet/"
+  },
+  {
+    "id": "play-topple",
+    "url": "https://play.raisedcurious.com/topple/"
+  },
+  {
+    "id": "play-marbles",
+    "url": "https://play.raisedcurious.com/marbles/"
+  },
+  {
+    "id": "play-marbles2",
+    "url": "https://play.raisedcurious.com/marbles2/"
+  },
+  {
+    "id": "play-sand",
+    "url": "https://play.raisedcurious.com/sand/"
+  },
+  {
+    "id": "play-launch",
+    "url": "https://play.raisedcurious.com/launch/"
+  },
+  {
+    "id": "play-orbit",
+    "url": "https://play.raisedcurious.com/orbit/"
+  },
+  {
+    "id": "play-tilt",
+    "url": "https://play.raisedcurious.com/tilt/"
+  },
+  {
+    "id": "play-magnet",
+    "url": "https://play.raisedcurious.com/magnet/"
+  },
+  {
+    "id": "play-balance",
+    "url": "https://play.raisedcurious.com/balance/"
+  },
+  {
+    "id": "play-paint",
+    "url": "https://play.raisedcurious.com/paint/"
+  },
+  {
+    "id": "play-pipes",
+    "url": "https://play.raisedcurious.com/pipes/"
+  },
+  {
+    "id": "play-bugs",
+    "url": "https://play.raisedcurious.com/bugs/"
+  },
+  {
+    "id": "play-bees",
+    "url": "https://play.raisedcurious.com/bees/"
+  },
+  {
+    "id": "play-dancers",
+    "url": "https://play.raisedcurious.com/dancers/"
+  },
+  {
+    "id": "play-noises",
+    "url": "https://play.raisedcurious.com/noises/"
+  },
+  {
+    "id": "play-circuit",
+    "url": "https://play.raisedcurious.com/circuit/"
+  },
+  {
+    "id": "play-bridge",
+    "url": "https://play.raisedcurious.com/bridge/"
+  },
+  {
+    "id": "play-weather",
+    "url": "https://play.raisedcurious.com/weather/"
+  },
+  {
+    "id": "play-light",
+    "url": "https://play.raisedcurious.com/light/"
+  },
+  {
+    "id": "play-ecosystem",
+    "url": "https://play.raisedcurious.com/ecosystem/"
+  },
+  {
+    "id": "play-machines",
+    "url": "https://play.raisedcurious.com/machines/"
+  },
+  {
+    "id": "play-creature",
+    "url": "https://play.raisedcurious.com/creature/"
+  },
+  {
+    "id": "play-sound",
+    "url": "https://play.raisedcurious.com/sound/"
+  },
+  {
+    "id": "play-wind",
+    "url": "https://play.raisedcurious.com/wind/"
+  },
+  {
+    "id": "play-chemistry",
+    "url": "https://play.raisedcurious.com/chemistry/"
+  },
+  {
+    "id": "play-predict",
+    "url": "https://play.raisedcurious.com/predict/"
+  },
+  {
+    "id": "play-marblerun",
+    "url": "https://play.raisedcurious.com/marblerun/"
+  },
+  {
+    "id": "play-pour",
+    "url": "https://play.raisedcurious.com/pour/"
+  },
+  {
+    "id": "play-stack",
+    "url": "https://play.raisedcurious.com/stack/"
+  },
+  {
+    "id": "play-bubbles",
+    "url": "https://play.raisedcurious.com/bubbles/"
+  },
+  {
+    "id": "play-factory",
+    "url": "https://play.raisedcurious.com/factory/"
+  },
+  {
+    "id": "play-dominoes",
+    "url": "https://play.raisedcurious.com/dominoes/"
+  },
+  {
+    "id": "play-dropzone",
+    "url": "https://play.raisedcurious.com/dropzone/"
+  },
+  {
+    "id": "play-peekaboo",
+    "url": "https://play.raisedcurious.com/peekaboo/"
+  },
+  {
+    "id": "play-contraption",
+    "url": "https://play.raisedcurious.com/contraption/"
+  },
+  {
+    "id": "play-sorter",
+    "url": "https://play.raisedcurious.com/sorter/"
+  },
+  {
+    "id": "play-frogworld",
+    "url": "https://play.raisedcurious.com/frogworld/"
+  },
+  {
+    "id": "play-connectfour",
+    "url": "https://play.raisedcurious.com/connectfour/"
+  },
+  {
+    "id": "play-tictactoe",
+    "url": "https://play.raisedcurious.com/tictactoe/"
+  },
+  {
+    "id": "play-farm",
+    "url": "https://play.raisedcurious.com/farm/"
+  },
+  {
+    "id": "play-trainyard",
+    "url": "https://play.raisedcurious.com/trainyard/"
+  },
+  {
+    "id": "play-dinodig",
+    "url": "https://play.raisedcurious.com/dinodig/"
+  },
+  {
+    "id": "play-musicgarden",
+    "url": "https://play.raisedcurious.com/musicgarden/"
+  },
+  {
+    "id": "play-boatharbor",
+    "url": "https://play.raisedcurious.com/boatharbor/"
+  },
+  {
+    "id": "play-shadowpuppets",
+    "url": "https://play.raisedcurious.com/shadowpuppets/"
+  },
+  {
+    "id": "life-on-the-farm",
+    "url": "https://farm.raisedcurious.com/"
+  }
+]
