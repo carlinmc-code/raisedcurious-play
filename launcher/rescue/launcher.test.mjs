@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';import {withLauncherRescue} from './launcher-wrapper.mjs';import {injectLauncherRescue} from './launcher-inject.mjs';
+const h='<html><head></head><body><div id="settings"><h3>Privacy</h3></div><script>let state=persisted(),games=FALLBACK,filter="";function mountGame(g){}</script></body></html>';
+const policy="default-src 'self'; connect-src 'self'; frame-src https://*.raisedcurious.com";
+const base={fetch:()=>new Response(h,{headers:{'Content-Type':'text/html','Content-Security-Policy':policy,'Permissions-Policy':'camera=(self), microphone=()'}})};
+const catalog=[{id:'play-tilt',url:'https://play.raisedcurious.com/tilt/'}];
+const env={RESCUE_RELEASE_MODE:'enabled',RESCUE_LAUNCH_HOST:'launch.raisedcurious.com',RESCUE_ENDPOINT:'https://support.example.test/',RESCUE_LAUNCH_RELEASE:'launcher-candidate'};
+const req=p=>new Request('https://launch.raisedcurious.com'+p);
+test('launcher wrapper opt-in and exact CSP/permission boundaries',async()=>{const w=withLauncherRescue(base,catalog),a=await w.fetch(req('/'),env);assert.match(await a.text(),/rc-rescue-settings/);assert.equal(a.headers.get('Permissions-Policy'),'camera=(self), microphone=()');assert.equal(a.headers.get('Content-Security-Policy'),"default-src 'self'; connect-src 'self' https://support.example.test; frame-src https://*.raisedcurious.com");assert.equal(await (await w.fetch(req('/'),{})).text(),h);assert.match(await (await w.fetch(req('/rescue/launcher-boot.mjs'),env)).text(),/installGameRescue/);assert.throws(()=>injectLauncherRescue('<html/>',{endpoint:env.RESCUE_ENDPOINT,release:env.RESCUE_LAUNCH_RELEASE,catalog}));});
