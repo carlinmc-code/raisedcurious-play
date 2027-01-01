@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-const motionJS=readFileSync(new URL('../tilt/motion-v2.1.js',import.meta.url),'utf8');
+const motionJS=readFileSync(new URL('../tilt/motion-v2.2.js',import.meta.url),'utf8');
 const rollJS=readFileSync(new URL('../tilt/roll-v2.1.js',import.meta.url),'utf8');
 const html=readFileSync(new URL('../tilt/index.html',import.meta.url),'utf8');
 const gameJS=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
@@ -189,5 +189,17 @@ test('no input forwarding, touch steering, or orientation event; assets have a f
  assert(!/Kit\.firstPointer|deviceorientation|DeviceOrientationEvent|Kit\.guide/.test(gameJS));
  assert.match(gameJS,/DeviceMotionEvent\.requestPermission/);assert.match(gameJS,/ev\.accelerationIncludingGravity/);
  assert(!/fetch\(|postMessage\(|localStorage|sessionStorage/.test(gameJS+motionJS+rollJS));
- assert.match(html,/motion-v2\.1\.js/);assert.match(html,/roll-v2\.1\.js/);
+ assert.match(html,/motion-v2\.2\.js/);assert.match(html,/roll-v2\.1\.js/);
+});
+
+// Model the specific on-device evidence: the previous iPad path mapped both
+// axes backwards. Feed the opposite horizontal plane; z is unchanged.
+test('iPad mirror correction: actual game rolls toward lowered edge in all four orientations', async()=>{
+ for(const angle of [0,90,180,270])for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+  const r=rig({hash:'#motion-check',angle,legacy:angle===270?-90:angle,appleTouch:true,width:angle%180?1180:820,height:angle%180?820:1180});
+  await r.click();r.steer(flat,6);const p=r.pos();const input=rawFor(angle,-dx,-dy);
+  r.steer(input,28);const q=r.pos();
+  assert((q.x-p.x)*dx+(q.y-p.y)*dy>20,'iPad roll '+angle+' '+dx+','+dy);
+  assert(Math.abs((q.x-p.x)*dy-(q.y-p.y)*dx)<.01);
+ }
 });

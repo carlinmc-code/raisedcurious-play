@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/assets/rc-local-diagnostics-v0.1.0.js" data-app="raisedcurious-play" data-activity="tilt" data-release="tilt-2.1.0-rc.1"></script>
+<script src="/assets/rc-local-diagnostics-v0.1.0.js" data-app="raisedcurious-play" data-activity="tilt" data-release="tilt-2.2.0-rc.1"></script><script src="/assets/rc-play-recovery-v0.1.0.js" data-activity="tilt" data-release="play-recovery-0.1.0-rc.1"></script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Tilt Maze</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/kit.css?v=8c2230720a5f">
+<link rel="stylesheet" href="../shared/kit.css?v=75b2608b6c29">
 <style>
   #motionGate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;
     background:rgba(16,13,36,.94);color:#F4F6FF;text-align:center;overflow:auto}
@@ -48,8 +48,8 @@
     <a id="gateHome" href="../">Home</a>
   </div>
 </section>
-<script src="../shared/kit.js?v=8c2230720a5f"></script>
-<script src="./motion-v2.1.js"></script>
+<script src="../shared/kit.js?v=75b2608b6c29"></script>
+<script src="./motion-v2.2.js"></script>
 <script src="./roll-v2.1.js"></script>
 <script>
 'use strict';
@@ -68,10 +68,10 @@ if(location.hash==='#launcher' && !embedded){
   document.querySelector('.kit-home').setAttribute('aria-label','Return to Curious Club');
   document.getElementById('gateHome').href='https://launch.raisedcurious.com/';
 }
-const motion=TiltMotion.create();
 let gx=0,gy=0,active=false,listening=false,attempt=0,timer=0,reading=false;
 let granted=false,pendingPermission=false,hasPlayed=false,lastAngle=null;
 const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
+const motion=TiltMotion.create({appleTouch});
 const screenAngle=()=>TiltMotion.resolveAngle(screen.orientation?.angle,window.orientation,appleTouch,screen.orientation?.type||'');
 const suffix=embedded?' If motion is blocked, use the Curious Club game menu (⋯), then Open separately.':'';
 function statusText(text){
